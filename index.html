@@ -87,21 +87,31 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}a{color:inher
 .toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#111827;color:#FFFFFF;border-radius:var(--radius-pill);padding:10px 18px;font-size:13px;font-weight:600;z-index:120;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
 .modal-bg{position:fixed;inset:0;z-index:100;background:rgba(17,24,39,.48);display:none;align-items:center;justify-content:center;padding:16px}
-.modal-bg.open{display:flex}.modal{background:#fff;border:1px solid var(--border);border-radius:16px;width:100%;max-width:600px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-bg.open{display:flex}.modal{background:#fff;border:1px solid var(--border);border-radius:16px;width:100%;max-width:580px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
 .m-head,.m-foot{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
 .m-foot{border-bottom:0;border-top:1px solid var(--border);justify-content:flex-end;gap:8px;background:#FAFBFC}
 .m-body{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
 .f-in,.f-ta,.f-sel{width:100%;border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:13px;background:#fff}
+.f-in:focus,.f-ta:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .f-lbl{font-size:12px;font-weight:600;display:block;margin-bottom:3px}
 .link-builder{display:flex;flex-direction:column;gap:8px}
-.lb-row{border:1px solid var(--border);border-radius:10px;padding:8px;background:#FAFBFC;display:flex;flex-direction:column;gap:6px}
-.lb-grid{display:grid;grid-template-columns:68px 140px 1fr 1.2fr 30px;gap:6px;align-items:center}
+.lb-row{border:1px solid var(--border);border-radius:12px;padding:10px;background:#FAFBFC;display:flex;flex-direction:column;gap:6px;position:relative}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lb-row-title{font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+.lb-det{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--text-main);background:#fff;border:1px solid var(--border);border-radius:var(--radius-pill);padding:2px 8px}
+.lb-grid{display:grid;grid-template-columns:64px 1fr 30px;gap:6px;align-items:center}
+.lb-sugg{display:none;flex-direction:column;border:1px solid var(--border);border-radius:10px;background:#fff;max-height:160px;overflow-y:auto;box-shadow:0 6px 18px rgba(0,0,0,.08);z-index:20}
+.lb-sugg.open{display:flex}
+.sugg-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:0;border-bottom:1px solid #F3F4F6;background:#fff;cursor:pointer;text-align:left;width:100%;font-size:12.5px}
+.sugg-item:last-child{border-bottom:0}.sugg-item:hover{background:var(--accent-soft)}
+.sugg-left{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--text-main)}
+.sugg-dom{font-size:11.5px;color:var(--text-muted)}
 .rm-btn{width:30px;height:32px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text-muted);cursor:pointer;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
 .rm-btn:hover{color:#F43F5E;border-color:#FDA4AF;background:#FFF1F2}
 .err-msg{color:#F43F5E;font-size:12.5px}
 .prio-hint{font-size:11.5px;color:var(--text-muted)}
 @media(max-width:980px){.shell{grid-template-columns:200px minmax(0,1fr)}.sidebar-right{display:none}}
-@media(max-width:720px){.mobile-header{display:flex}.sidebar-left{display:none}.shell{grid-template-columns:1fr;padding:14px 12px 92px}.links-grid{grid-template-columns:1fr}.lb-grid{grid-template-columns:70px 1fr 30px}.lb-grid .lb-lbl-in,.lb-grid .lb-url-in{grid-column:1 / -1}.bottom-nav{display:flex}}
+@media(max-width:720px){.mobile-header{display:flex}.sidebar-left{display:none}.shell{grid-template-columns:1fr;padding:14px 12px 92px}.links-grid{grid-template-columns:1fr}.bottom-nav{display:flex}}
 </style>
 </head>
 <body>
@@ -163,10 +173,10 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}a{color:inher
     <div><label class="f-lbl">Caption</label><textarea class="f-ta" id="fCap"></textarea></div>
     <div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-        <label class="f-lbl" id="cLinksLbl" style="margin:0">Links (Priority 1 = first)</label>
+        <label class="f-lbl" style="margin:0" id="cLinksLbl">Links (Priority 1 = first)</label>
         <button type="button" class="btn-mini" id="cAddLinkBtn">+ Add link</button>
       </div>
-      <div class="prio-hint" id="cPrioHint">1 = first on top, 2 = second, 3 = third...</div>
+      <div class="prio-hint" id="cPrioHint">Paste a URL or type a platform name for instant detection & suggestions.</div>
       <div class="link-builder" id="cLinkBuilder" style="margin-top:6px"></div>
     </div>
     <div id="fErr" class="err-msg"></div>
@@ -179,7 +189,7 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}a{color:inher
   <div class="m-head"><strong id="elTitle">Edit Links</strong><button type="button" class="btn-secondary" id="closeElModal">×</button></div>
   <form id="elForm" class="m-body">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-      <div class="prio-hint" id="elHint">Change Priority (1 = first on top, 2 = second...) and save.</div>
+      <div class="prio-hint" id="elHint">Paste a URL or type a platform name. Priority 1 = first on top.</div>
       <button type="button" class="btn-mini" id="elAddLinkBtn">+ Add link</button>
     </div>
     <div class="link-builder" id="elLinkBuilder"></div>
@@ -194,36 +204,59 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}a{color:inher
 'use strict';
 const KEYS={profiles:'fmm_profiles_v1',saved:'fmm_saved_v1',liked:'fmm_liked_v1',likeCounts:'fmm_like_counts_v1',lang:'fmm_lang_v1'};
 const HOST='https://findmymodels.netlify.app/';
-const PLATFORMS=[
-  {id:'onlyfans',name:'OnlyFans',bg:'#00AFF0',fg:'#FFFFFF',abbr:'OF'},
-  {id:'fansly',name:'Fansly',bg:'#1FA2F3',fg:'#FFFFFF',abbr:'FY'},
-  {id:'patreon',name:'Patreon',bg:'#FF424D',fg:'#FFFFFF',abbr:'P'},
-  {id:'manyvids',name:'ManyVids',bg:'#E11D48',fg:'#FFFFFF',abbr:'MV'},
-  {id:'loyalfans',name:'LoyalFans',bg:'#0EA5E9',fg:'#FFFFFF',abbr:'LF'},
-  {id:'pornhub',name:'Pornhub',bg:'#111827',fg:'#FF9000',abbr:'PH'},
-  {id:'xvideos',name:'XVideos',bg:'#DE2600',fg:'#FFFFFF',abbr:'XV'},
-  {id:'xhamster',name:'xHamster',bg:'#E34429',fg:'#FFFFFF',abbr:'xH'},
-  {id:'xnxx',name:'XNXX',bg:'#0044CC',fg:'#FFFFFF',abbr:'XX'},
-  {id:'youporn',name:'YouPorn',bg:'#EC4899',fg:'#FFFFFF',abbr:'YP'},
-  {id:'youtube',name:'YouTube',bg:'#FF0000',fg:'#FFFFFF',abbr:'YT'},
-  {id:'facebook',name:'Facebook',bg:'#1877F2',fg:'#FFFFFF',abbr:'f'},
-  {id:'whatsapp_group',name:'WhatsApp Group',bg:'#25D366',fg:'#FFFFFF',abbr:'WA'},
-  {id:'instagram',name:'Instagram',bg:'linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)',fg:'#FFFFFF',abbr:'IG'},
-  {id:'tiktok',name:'TikTok',bg:'#111827',fg:'#FFFFFF',abbr:'TT'},
-  {id:'telegram',name:'Telegram',bg:'#26A5E4',fg:'#FFFFFF',abbr:'TG'},
-  {id:'x',name:'X (Twitter)',bg:'#111827',fg:'#FFFFFF',abbr:'X'},
-  {id:'threads',name:'Threads',bg:'#111827',fg:'#FFFFFF',abbr:'@'},
-  {id:'soundcloud',name:'SoundCloud',bg:'#FF5500',fg:'#FFFFFF',abbr:'SC'},
-  {id:'twitch',name:'Twitch',bg:'#9146FF',fg:'#FFFFFF',abbr:'TW'},
-  {id:'web',name:'Web',bg:'#0A1628',fg:'#FFFFFF',abbr:'W'}
+// General clean platforms shown by default in filter chips
+const GENERAL_PLATFORMS=[
+  {id:'instagram',name:'Instagram',domain:'instagram.com',bg:'linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)',fg:'#FFFFFF',abbr:'IG'},
+  {id:'tiktok',name:'TikTok',domain:'tiktok.com',bg:'#111827',fg:'#FFFFFF',abbr:'TT'},
+  {id:'x',name:'X (Twitter)',domain:'x.com',alt:['twitter.com'],bg:'#111827',fg:'#FFFFFF',abbr:'X'},
+  {id:'youtube',name:'YouTube',domain:'youtube.com',alt:['youtu.be'],bg:'#FF0000',fg:'#FFFFFF',abbr:'YT'},
+  {id:'threads',name:'Threads',domain:'threads.net',bg:'#111827',fg:'#FFFFFF',abbr:'@'},
+  {id:'facebook',name:'Facebook',domain:'facebook.com',alt:['fb.com'],bg:'#1877F2',fg:'#FFFFFF',abbr:'f'},
+  {id:'telegram',name:'Telegram',domain:'telegram.org',alt:['t.me'],bg:'#26A5E4',fg:'#FFFFFF',abbr:'TG'},
+  {id:'whatsapp_group',name:'WhatsApp Group',domain:'whatsapp.com',alt:['chat.whatsapp.com','wa.me'],bg:'#25D366',fg:'#FFFFFF',abbr:'WA'},
+  {id:'soundcloud',name:'SoundCloud',domain:'soundcloud.com',bg:'#FF5500',fg:'#FFFFFF',abbr:'SC'},
+  {id:'twitch',name:'Twitch',domain:'twitch.tv',bg:'#9146FF',fg:'#FFFFFF',abbr:'TW'},
+  {id:'web',name:'Web',domain:'',bg:'#0A1628',fg:'#FFFFFF',abbr:'W'}
 ];
-const PF_MAP={};PLATFORMS.forEach(p=>{PF_MAP[p.id]=p});
+// Extra catalog for auto-detection & clickable suggestions (NOT shown in default chips)
+const EXTRA_CATALOG=[
+  {id:'onlyfans',name:'OnlyFans',domain:'onlyfans.com',bg:'#00AFF0',fg:'#FFFFFF',abbr:'OF'},
+  {id:'fansly',name:'Fansly',domain:'fansly.com',bg:'#1FA2F3',fg:'#FFFFFF',abbr:'FY'},
+  {id:'patreon',name:'Patreon',domain:'patreon.com',bg:'#FF424D',fg:'#FFFFFF',abbr:'P'},
+  {id:'manyvids',name:'ManyVids',domain:'manyvids.com',bg:'#E11D48',fg:'#FFFFFF',abbr:'MV'},
+  {id:'loyalfans',name:'LoyalFans',domain:'loyalfans.com',bg:'#0EA5E9',fg:'#FFFFFF',abbr:'LF'},
+  {id:'pornhub',name:'Pornhub',domain:'pornhub.com',bg:'#111827',fg:'#FF9000',abbr:'PH'},
+  {id:'xvideos',name:'XVideos',domain:'xvideos.com',bg:'#DE2600',fg:'#FFFFFF',abbr:'XV'},
+  {id:'xhamster',name:'xHamster',domain:'xhamster.com',bg:'#E34429',fg:'#FFFFFF',abbr:'xH'},
+  {id:'xnxx',name:'XNXX',domain:'xnxx.com',bg:'#0044CC',fg:'#FFFFFF',abbr:'XX'},
+  {id:'youporn',name:'YouPorn',domain:'youporn.com',bg:'#EC4899',fg:'#FFFFFF',abbr:'YP'},
+  {id:'linktree',name:'Linktree',domain:'linktr.ee',bg:'#39E09B',fg:'#0A1628',abbr:'LT'},
+  {id:'discord',name:'Discord',domain:'discord.gg',alt:['discord.com'],bg:'#5865F2',fg:'#FFFFFF',abbr:'DC'},
+  {id:'kick',name:'Kick',domain:'kick.com',bg:'#53FC18',fg:'#0A1628',abbr:'K'}
+];
+const ALL_CATALOG=GENERAL_PLATFORMS.concat(EXTRA_CATALOG);
+const PF_MAP={};ALL_CATALOG.forEach(p=>{PF_MAP[p.id]=p});
 function pfLabel(id){const k=String(id||'web').trim();return (PF_MAP[k.toLowerCase()]||{}).name||k}
+function capitalize(s){return s?s.charAt(0).toUpperCase()+s.slice(1):''}
+function detectFromUrl(raw){
+  const str=String(raw||'').trim();
+  if(!validHttp(str))return null;
+  let host='';
+  try{host=new URL(str).hostname.toLowerCase().replace(/^www\./,'')}catch(e){return null}
+  for(let i=0;i<ALL_CATALOG.length;i++){
+    const p=ALL_CATALOG[i];
+    if(!p.domain)continue;
+    if(host===p.domain||host.endsWith('.'+p.domain))return {id:p.id,name:p.name,domain:p.domain};
+    if(Array.isArray(p.alt)&&p.alt.some(a=>host===a||host.endsWith('.'+a)))return {id:p.id,name:p.name,domain:p.domain};
+  }
+  const root=host.split('.')[0]||host;
+  return {id:capitalize(root),name:capitalize(root),domain:host};
+}
 const I18N={
-  en:{feed:'Feed',saved:'Saved',create:'Create Profile',profile:'Profile',back:'← Back to Feed',save:'Save',savedBtn:'Saved',share:'Share',copy:'Copy',copied:'Copied',all:'All',image_text:'Image + Text',image:'Image',text:'Text Only',pinned:'PINNED POST (1/1)',find:'WHERE TO FIND ME',other:'Other (Custom)',edit_links:'Edit Links',add_link:'+ Add link',save_links:'Save Links',priority:'Priority',prio_hint:'1 = first on top, 2 = second, 3 = third...',links_updated:'Links order updated!',custom_ph:'Custom platform name',err_url:'All link URLs must start with http:// or https://',err_custom:'Enter a custom platform name.'},
-  es:{feed:'Feed',saved:'Guardados',create:'Crear Perfil',profile:'Perfil',back:'← Volver al Feed',save:'Guardar',savedBtn:'Guardado',share:'Compartir',copy:'Copiar',copied:'Copiado',all:'Todos',image_text:'Imagen + Texto',image:'Imagen',text:'Solo Texto',pinned:'PINNED POST (1/1)',find:'WHERE TO FIND ME',other:'Otra (Personalizada)',edit_links:'Ordenar links',add_link:'+ Añadir enlace',save_links:'Guardar links',priority:'Prioridad',prio_hint:'1 = primero arriba, 2 = segundo, 3 = tercero...',links_updated:'¡Orden de links actualizado!',custom_ph:'Nombre de plataforma',err_url:'Todas las URLs deben empezar por http:// o https://',err_custom:'Escribe el nombre de la plataforma personalizada.'},
-  pt:{feed:'Feed',saved:'Salvos',create:'Criar Perfil',profile:'Perfil',back:'← Voltar ao Feed',save:'Salvar',savedBtn:'Salvo',share:'Compartilhar',copy:'Copiar',copied:'Copiado',all:'Todos',image_text:'Imagem + Texto',image:'Imagem',text:'Só Texto',pinned:'PINNED POST (1/1)',find:'WHERE TO FIND ME',other:'Outra (Personalizada)',edit_links:'Ordenar links',add_link:'+ Adicionar link',save_links:'Salvar links',priority:'Prioridade',prio_hint:'1 = primeiro no topo, 2 = segundo, 3 = terceiro...',links_updated:'Ordem dos links atualizada!',custom_ph:'Nome da plataforma',err_url:'Todas as URLs devem começar com http:// ou https://',err_custom:'Digite o nome da plataforma personalizada.'},
-  fr:{feed:'Feed',saved:'Enregistrés',create:'Créer un Profil',profile:'Profil',back:'← Retour au Feed',save:'Enregistrer',savedBtn:'Enregistré',share:'Partager',copy:'Copier',copied:'Copié',all:'Tous',image_text:'Image + Texte',image:'Image',text:'Texte seul',pinned:'PINNED POST (1/1)',find:'WHERE TO FIND ME',other:'Autre (Personnalisée)',edit_links:'Modifier liens',add_link:'+ Ajouter un lien',save_links:'Enregistrer liens',priority:'Priorité',prio_hint:'1 = premier en haut, 2 = deuxième, 3 = troisième...',links_updated:'Ordre des liens mis à jour !',custom_ph:'Nom de plateforme',err_url:'Toutes les URL doivent commencer par http:// ou https://',err_custom:'Entrez un nom de plateforme personnalisée.'}
+  en:{feed:'Feed',saved:'Saved',create:'Create Profile',profile:'Profile',back:'← Back to Feed',save:'Save',savedBtn:'Saved',share:'Share',copy:'Copy',copied:'Copied',all:'All',image_text:'Image + Text',image:'Image',text:'Text Only',pinned:'PINNED POST (1/1)',find:'WHERE TO FIND ME',edit_links:'Edit Links',add_link:'+ Add link',save_links:'Save Links',priority:'Priority',next_link:'Next link',url_ph:'Paste URL or type platform name...',lbl_ph:'Optional label (@handle)',prio_hint:'Paste a URL or type a platform name for auto-detect & suggestions. Priority 1 = first.',links_updated:'Links order updated!',err_url:'Enter a valid URL starting with http:// or https://'},
+  es:{feed:'Feed',saved:'Guardados',create:'Crear Perfil',profile:'Perfil',back:'← Volver al Feed',save:'Guardar',savedBtn:'Guardado',share:'Compartir',copy:'Copiar',copied:'Copiado',all:'Todos',image_text:'Imagen + Texto',image:'Imagen',text:'Solo Texto',pinned:'PINNED POST (1/1)',find:'WHERE TO FIND ME',edit_links:'Ordenar links',add_link:'+ Añadir enlace',save_links:'Guardar links',priority:'Prioridad',next_link:'Siguiente link',url_ph:'Pega la URL o escribe la plataforma...',lbl_ph:'Etiqueta opcional (@usuario)',prio_hint:'Pega una URL o escribe el nombre para autodetección y sugerencias. Prioridad 1 = primero.',links_updated:'¡Orden de links actualizado!',err_url:'Ingresa una URL válida que empiece por http:// o https://'},
+  pt:{feed:'Feed',saved:'Salvos',create:'Criar Perfil',profile:'Perfil',back:'← Voltar ao Feed',save:'Salvar',savedBtn:'Salvo',share:'Compartilhar',copy:'Copiar',copied:'Copiado',all:'Todos',image_text:'Imagem + Texto',image:'Imagem',text:'Só Texto',pinned:'PINNED POST (1/1)',find:'WHERE TO FIND ME',edit_links:'Ordenar links',add_link:'+ Adicionar link',save_links:'Salvar links',priority:'Prioridade',next_link:'Próximo link',url_ph:'Cole a URL ou digite a plataforma...',lbl_ph:'Rótulo opcional (@usuario)',prio_hint:'Cole uma URL ou digite o nome para detecção automática e sugestões. Prioridade 1 = primeiro.',links_updated:'Ordem dos links atualizada!',err_url:'Digite uma URL válida começando com http:// ou https://'},
+  fr:{feed:'Feed',saved:'Enregistrés',create:'Créer un Profil',profile:'Profil',back:'← Retour au Feed',save:'Enregistrer',savedBtn:'Enregistré',share:'Partager',copy:'Copiar',copied:'Copié',all:'Tous',image_text:'Image + Texte',image:'Image',text:'Texte seul',pinned:'PINNED POST (1/1)',find:'WHERE TO FIND ME',edit_links:'Modifier liens',add_link:'+ Ajouter un lien',save_links:'Enregistrer liens',priority:'Priorité',next_link:'Lien suivant',url_ph:'Collez une URL ou tapez une plateforme...',lbl_ph:'Libellé optionnel (@pseudo)',prio_hint:'Collez une URL ou tapez un nom pour détection et suggestions. Priorité 1 = premier.',links_updated:'Ordre des liens mis à jour !',err_url:'Entrez une URL valide commençant par http:// ou https://'}
 };
 const SEED_PROFILES=[
   {id:'aria-vale',name:'Aria Vale',handle:'ariavale',verified:true,likes:1284,bio:'Editorial fashion creator, lookbook stylist & daylight studio photographer.',cover:'',avatar:'',post:{type:'image_text',image:'',caption:'New daylight studio series just dropped. Clean silhouettes, soft shadows, and full breakdown linked below.'},links:[{platform:'instagram',label:'@ariavale',url:HOST+'#profile=aria-vale',priority:1},{platform:'x',label:'@ariavale',url:HOST+'#profile=aria-vale',priority:2},{platform:'tiktok',label:'@ariavale',url:HOST+'#profile=aria-vale',priority:3},{platform:'threads',label:'@ariavale',url:HOST+'#profile=aria-vale',priority:4}]},
@@ -272,27 +305,67 @@ function miniLogoHtml(p){
 function initials(n){return String(n||'FM').split(/\s+/).map(w=>w[0]||'').join('').toUpperCase().slice(0,2)}
 function addLinkRow(container,data){
   const idx=container.children.length+1;
-  const rawPlat=String((data&&data.platform)||'instagram');
-  const isKnown=Boolean(PF_MAP[rawPlat.toLowerCase()]);
-  const selVal=data?(isKnown?rawPlat.toLowerCase():'custom'):'instagram';
-  const customVal=(data&&!isKnown)?rawPlat:'';
   const prio=(data&&Number.isFinite(Number(data.priority))&&Number(data.priority)>=1)?Number(data.priority):idx;
+  const initPlat=(data&&data.platform)?String(data.platform):'';
+  const initUrl=(data&&data.url)?String(data.url):'';
+  const initLbl=(data&&data.label)?String(data.label):'';
   const row=document.createElement('div');
   row.className='lb-row';
+  row.dataset.plat=initPlat;
   row.innerHTML=
+    `<div class="lb-top">`+
+      `<span class="lb-row-title">${esc(t('next_link'))} #${idx}</span>`+
+      `<span class="lb-det" data-det="1">${initPlat?miniLogoHtml(initPlat)+'<span>'+esc(pfLabel(initPlat))+'</span>':'<span>Web / Auto</span>'}</span>`+
+    `</div>`+
     `<div class="lb-grid">`+
       `<input type="number" min="1" step="1" class="f-in lb-prio-in" title="${esc(t('priority'))}" placeholder="#" value="${esc(prio)}" aria-label="${esc(t('priority'))}"/>`+
-      `<select class="f-sel lb-pf-sel">`+
-        PLATFORMS.map(p=>`<option value="${esc(p.id)}"${selVal===p.id?' selected':''}>${esc(p.name)}</option>`).join('')+
-        `<option value="custom"${selVal==='custom'?' selected':''}>${esc(t('other'))}</option>`+
-      `</select>`+
-      `<input type="text" class="f-in lb-lbl-in" placeholder="@label" value="${esc((data&&data.label)||'')}"/>`+
-      `<input type="url" class="f-in lb-url-in" placeholder="https://" value="${esc((data&&data.url)||'')}"/>`+
+      `<input type="text" class="f-in lb-main-in" placeholder="${esc(t('url_ph'))}" value="${esc(initUrl)}" autocomplete="off"/>`+
       `<button type="button" class="rm-btn" aria-label="Remove">×</button>`+
     `</div>`+
-    `<input type="text" class="f-in lb-custom-in" maxlength="40" placeholder="${esc(t('custom_ph'))}" value="${esc(customVal)}" style="display:${selVal==='custom'?'block':'none'}"/>`;
-  row.querySelector('.lb-pf-sel').addEventListener('change',e=>{
-    row.querySelector('.lb-custom-in').style.display=e.target.value==='custom'?'block':'none';
+    `<div class="lb-sugg"></div>`+
+    `<input type="text" class="f-in lb-lbl-in" placeholder="${esc(t('lbl_ph'))}" value="${esc(initLbl)}"/>`;
+  const mainIn=row.querySelector('.lb-main-in');
+  const detEl=row.querySelector('[data-det]');
+  const suggEl=row.querySelector('.lb-sugg');
+  function updateBadge(id,label){
+    row.dataset.plat=id||'';
+    detEl.innerHTML=id?(miniLogoHtml(id)+'<span>'+esc(label||pfLabel(id))+'</span>'):'<span>Web / Auto</span>';
+  }
+  function closeSugg(){suggEl.classList.remove('open');suggEl.innerHTML=''}
+  function handleInput(){
+    const val=mainIn.value.trim();
+    if(!val){updateBadge('','');closeSugg();return}
+    if(validHttp(val)){
+      const det=detectFromUrl(val);
+      if(det)updateBadge(det.id,det.name);
+      closeSugg();
+      return;
+    }
+    const low=val.toLowerCase();
+    const matches=ALL_CATALOG.filter(p=>p.domain&&(p.name.toLowerCase().includes(low)||p.id.toLowerCase().includes(low)||p.domain.toLowerCase().includes(low))).slice(0,6);
+    if(matches.length){
+      suggEl.innerHTML=matches.map(p=>
+        `<button type="button" class="sugg-item" data-sid="${esc(p.id)}" data-sdom="${esc(p.domain)}" data-sname="${esc(p.name)}">`+
+          `<span class="sugg-left">${miniLogoHtml(p.id)}<span>${esc(p.name)}</span></span>`+
+          `<span class="sugg-dom">${esc(p.domain)}</span>`+
+        `</button>`
+      ).join('');
+      suggEl.classList.add('open');
+      if(matches[0])updateBadge(matches[0].id,matches[0].name);
+    }else{
+      closeSugg();
+      updateBadge(val,val);
+    }
+  }
+  mainIn.addEventListener('input',handleInput);
+  mainIn.addEventListener('paste',()=>setTimeout(handleInput,0));
+  suggEl.addEventListener('click',e=>{
+    const item=e.target.closest('.sugg-item');if(!item)return;
+    const sid=item.dataset.sid,sdom=item.dataset.sdom,sname=item.dataset.sname;
+    mainIn.value='https://'+sdom+'/';
+    updateBadge(sid,sname);
+    closeSugg();
+    mainIn.focus();
   });
   row.querySelector('.rm-btn').addEventListener('click',()=>row.remove());
   container.appendChild(row);
@@ -302,16 +375,11 @@ function collectLinks(container){
   const out=[];
   for(let i=0;i<rows.length;i++){
     const r=rows[i];
-    const url=r.querySelector('.lb-url-in').value.trim();
+    const url=r.querySelector('.lb-main-in').value.trim();
     if(!url)continue;
     if(!validHttp(url))return {error:t('err_url')};
-    const sel=r.querySelector('.lb-pf-sel').value;
-    let plat=sel;
-    if(sel==='custom'){
-      const cn=r.querySelector('.lb-custom-in').value.trim();
-      if(!cn)return {error:t('err_custom')};
-      plat=cn;
-    }
+    const det=detectFromUrl(url);
+    const plat=(det&&det.id)||r.dataset.plat||'web';
     const prRaw=parseInt(r.querySelector('.lb-prio-in').value,10);
     const priority=(Number.isFinite(prRaw)&&prRaw>=1)?prRaw:(i+1);
     const label=r.querySelector('.lb-lbl-in').value.trim()||url.replace(/^https?:\/\//,'');
@@ -340,7 +408,8 @@ function render(){
   document.getElementById('elHint').textContent=t('prio_hint');
   document.getElementById('elAddLinkBtn').textContent=t('add_link');
   document.getElementById('elSaveBtn').textContent=t('save_links');
-  document.getElementById('pfChips').innerHTML='<span class="chip-lbl">Platform</span>'+`<button type="button" class="chip${state.pf==='all'?' active':''}" data-pf="all">${t('all')}</button>`+PLATFORMS.map(p=>`<button type="button" class="chip${state.pf===p.id?' active':''}" data-pf="${esc(p.id)}">${miniLogoHtml(p.id)}<span>${esc(p.name)}</span></button>`).join('');
+  // ONLY general clean platforms shown in default filter chips
+  document.getElementById('pfChips').innerHTML='<span class="chip-lbl">Platform</span>'+`<button type="button" class="chip${state.pf==='all'?' active':''}" data-pf="all">${t('all')}</button>`+GENERAL_PLATFORMS.map(p=>`<button type="button" class="chip${state.pf===p.id?' active':''}" data-pf="${esc(p.id)}">${miniLogoHtml(p.id)}<span>${esc(p.name)}</span></button>`).join('');
   document.getElementById('ptChips').innerHTML='<span class="chip-lbl">Post</span>'+['all','image_text','image','text'].map(x=>`<button type="button" class="chip${state.pt===x?' active':''}" data-pt="${x}">${t(x)}</button>`).join('');
   const list=filtered();
   document.getElementById('cntFeed').textContent=state.profiles.length;
@@ -404,7 +473,7 @@ ft.addEventListener('change',togImg);
 document.getElementById('cAddLinkBtn').addEventListener('click',()=>addLinkRow(cBuilder,null));
 ['openModal','mNew'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{
   document.getElementById('cForm').reset();document.getElementById('fErr').textContent='';
-  cBuilder.innerHTML='';addLinkRow(cBuilder,{platform:'instagram',priority:1});addLinkRow(cBuilder,{platform:'x',priority:2});
+  cBuilder.innerHTML='';addLinkRow(cBuilder,{priority:1});
   togImg();modal.classList.add('open');
 }));
 ['closeModal','cancelModal'].forEach(id=>document.getElementById(id).addEventListener('click',()=>modal.classList.remove('open')));
@@ -427,7 +496,7 @@ function openEditLinks(id){
   elBuilder.innerHTML='';
   const sorted=sortLinks(p.links);
   if(sorted.length){sorted.forEach((l,i)=>addLinkRow(elBuilder,{platform:l.platform,label:l.label,url:l.url,priority:l.priority||i+1}))}
-  else{addLinkRow(elBuilder,{platform:'instagram',priority:1})}
+  else{addLinkRow(elBuilder,{priority:1})}
   elModal.classList.add('open');
 }
 document.getElementById('elAddLinkBtn').addEventListener('click',()=>addLinkRow(elBuilder,null));
