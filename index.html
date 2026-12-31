@@ -1,518 +1,1641 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>FINDMYMODELS (Exact Blueprint)</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-<style>
-:root{--bg-app:#F8F9FA;--bg-card:#FFFFFF;--border:#E5E7EB;--text-main:#111827;--text-muted:#6B7280;--accent:#00AFF0;--accent-hover:#0095CC;--accent-soft:#E6F7FE;--radius-card:14px;--radius-pill:999px}
-*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg-app);color:var(--text-main);font-family:'Inter',system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
-button,input,textarea,select{font-family:inherit;font-size:inherit}a{color:inherit;text-decoration:none}
-.brand{display:inline-flex;flex-direction:column;gap:4px;cursor:pointer;user-select:none}
-.brand-wordmark{display:inline-flex;align-items:baseline;font-size:22px;letter-spacing:-0.02em;line-height:1}
-.w-find{font-weight:800;color:#0A1628}.w-my{font-weight:300;color:#0A1628}.w-models{font-weight:700;color:#00AFF0}
-.brand-sub{font-size:9.5px;font-weight:500;color:#0A1628;text-transform:uppercase;letter-spacing:0.24em;line-height:1}
-.mobile-header{display:none;position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 16px;align-items:center;justify-content:space-between;gap:12px}
-.mobile-header .brand-wordmark{font-size:19px}.mobile-header .brand-sub{letter-spacing:0.22em;font-size:8.5px}
-.shell{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,620px) 300px;gap:24px;padding:20px 16px 88px;align-items:start}
-.sidebar-left,.sidebar-right{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;gap:16px}
-.panel,.controls-card,.profile-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-card)}
-.panel{padding:16px}.nav-card{display:flex;flex-direction:column;gap:16px}
-.nav-list{display:flex;flex-direction:column;gap:4px}
-.nav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;border:0;background:transparent;color:var(--text-main);font-size:14px;font-weight:500;cursor:pointer;text-align:left}
-.nav-btn:hover{background:var(--bg-app)}.nav-btn.active{background:var(--accent-soft);color:var(--accent-hover);font-weight:600}
-.badge{margin-left:auto;font-size:12px;font-weight:600;color:var(--text-muted);background:var(--bg-app);border:1px solid var(--border);border-radius:var(--radius-pill);padding:1px 8px}
-.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:var(--radius-pill);padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer}
-.btn-primary:hover{background:var(--accent-hover)}
-.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border);border-radius:var(--radius-pill);padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
-.btn-secondary:hover{background:var(--bg-app)}
-.btn-mini{border:1px solid var(--border);background:var(--bg-app);color:var(--text-main);border-radius:var(--radius-pill);padding:3px 10px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
-.btn-mini:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-hover)}
-.lang-sw{display:inline-flex;background:var(--bg-app);border:1px solid var(--border);border-radius:var(--radius-pill);padding:3px;gap:2px;width:100%}
-.lang-sw.compact{width:auto}.lang-btn{flex:1;border:0;background:transparent;color:var(--text-muted);font-size:11px;font-weight:600;padding:5px 7px;border-radius:var(--radius-pill);cursor:pointer}
-.lang-btn.active{background:#fff;color:var(--accent-hover);box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.feed-col{display:flex;flex-direction:column;gap:16px;min-width:0}
-.controls-card{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
-.controls-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.search-input{flex:1 1 200px;min-width:0;height:38px;border:1px solid var(--border);border-radius:var(--radius-pill);padding:0 14px;background:var(--bg-app);font-size:13.5px;outline:none}
-.search-input:focus{background:#fff;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.sort-select{height:38px;border:1px solid var(--border);border-radius:var(--radius-pill);padding:0 14px;background:#fff;font-size:13px;font-weight:500;cursor:pointer}
-.chip-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.chip-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-right:4px}
-.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:#fff;color:var(--text-muted);border-radius:var(--radius-pill);padding:5px 10px;font-size:12px;font-weight:500;cursor:pointer}
-.chip.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-hover);font-weight:600}
-.mini-logo{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:3px;flex-shrink:0;vertical-align:middle;font-size:8px;font-weight:800;line-height:1;letter-spacing:-0.02em;color:#fff;overflow:hidden}
-.mini-logo svg{width:11px;height:11px;display:block}
-.status-bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-muted);padding:0 4px}
-.profile-card{overflow:hidden}
-.cover-wrap{height:124px;width:100%;overflow:hidden;background:linear-gradient(135deg,#E6F7FE,#BAE6FD)}
-.cover-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-.card-body{padding:0 18px 18px}
-.top-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
-.avatar-wrap{width:74px;height:74px;border-radius:50%;border:3px solid #fff;margin-top:-36px;overflow:hidden;background:#0A1628;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;box-shadow:0 2px 6px rgba(0,0,0,.08);position:relative;z-index:2;flex-shrink:0}
-.avatar-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-.name-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.p-name{margin:0;font-size:17px;font-weight:700;line-height:1.25}
-.verified{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#00AFF0;color:#fff;font-size:10.5px;font-weight:800}
-.p-handle{font-size:13.5px;color:var(--text-muted);font-weight:500;margin-top:2px}
-.bio{margin:8px 0 14px;font-size:14px;white-space:pre-wrap;word-break:break-word}
-.pinned-post{background:#FAFBFC;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:12px}
-.pinned-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:8px}
-.post-cap{margin:0 0 10px;font-size:14px;white-space:pre-wrap;word-break:break-word}.post-cap:last-child{margin-bottom:0}
-.post-img{width:100%;max-height:360px;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--border)}
-.social-bar{display:flex;align-items:center;gap:8px;padding:4px 0 14px;border-bottom:1px solid var(--border);margin-bottom:14px;flex-wrap:wrap}
-.s-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:var(--radius-pill);border:1px solid var(--border);background:#fff;color:var(--text-main);font-size:13px;font-weight:600;cursor:pointer}
-.s-btn.like.active{color:#F43F5E;background:#FFF1F2;border-color:#FDA4AF}.s-btn.like.active svg{fill:#F43F5E;stroke:#F43F5E}
-.s-btn.save.active{color:var(--accent-hover);background:var(--accent-soft);border-color:var(--accent)}.s-btn.save.active svg{fill:var(--accent-hover);stroke:var(--accent-hover)}
-.s-btn.share{margin-left:auto}
-.links-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.links-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}
-.links-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.link-item{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;min-width:0}
-.link-a{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
-.link-ico{width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:var(--bg-app);border:1px solid var(--border);flex-shrink:0}
-.link-txt{min-width:0;display:flex;flex-direction:column}.link-pf-row{display:inline-flex;align-items:center;gap:4px}
-.link-pf{font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--text-muted);line-height:1.1}
-.link-lb{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.copy-btn{border:1px solid var(--border);background:var(--bg-app);border-radius:var(--radius-pill);padding:4px 10px;font-size:11.5px;font-weight:600;cursor:pointer;flex-shrink:0}
-.panel-title{margin:0 0 12px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)}
-.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat-box{background:var(--bg-app);border:1px solid var(--border);border-radius:10px;padding:12px}
-.stat-val{font-size:20px;font-weight:800;line-height:1.15}.stat-lbl{font-size:11.5px;color:var(--text-muted)}
-.spot-item{display:flex;align-items:center;gap:10px;padding:6px;border-radius:10px;border:0;background:transparent;width:100%;text-align:left;cursor:pointer}
-.spot-item:hover{background:var(--bg-app)}.spot-av{width:36px;height:36px;border-radius:50%;background:#0A1628;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
-.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:45;background:rgba(255,255,255,.96);border-top:1px solid var(--border);padding:8px 12px;justify-content:space-around;gap:8px}
-.b-btn{flex:1;padding:8px;border:0;background:transparent;color:var(--text-muted);font-size:12px;font-weight:600;border-radius:var(--radius-pill);cursor:pointer}
-.b-btn.active{background:var(--accent-soft);color:var(--accent-hover)}.b-btn.new{background:var(--accent);color:#fff}
-.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#111827;color:#FFFFFF;border-radius:var(--radius-pill);padding:10px 18px;font-size:13px;font-weight:600;z-index:120;opacity:0;pointer-events:none;transition:opacity .2s}
-.toast.show{opacity:1}
-.modal-bg{position:fixed;inset:0;z-index:100;background:rgba(17,24,39,.48);display:none;align-items:center;justify-content:center;padding:16px}
-.modal-bg.open{display:flex}.modal{background:#fff;border:1px solid var(--border);border-radius:16px;width:100%;max-width:580px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
-.m-head,.m-foot{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
-.m-foot{border-bottom:0;border-top:1px solid var(--border);justify-content:flex-end;gap:8px;background:#FAFBFC}
-.m-body{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-.f-in,.f-ta,.f-sel{width:100%;border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:13px;background:#fff}
-.f-in:focus,.f-ta:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.f-lbl{font-size:12px;font-weight:600;display:block;margin-bottom:3px}
-.link-builder{display:flex;flex-direction:column;gap:8px}
-.lb-row{border:1px solid var(--border);border-radius:12px;padding:10px;background:#FAFBFC;display:flex;flex-direction:column;gap:6px;position:relative}
-.lb-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.lb-row-title{font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
-.lb-det{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--text-main);background:#fff;border:1px solid var(--border);border-radius:var(--radius-pill);padding:2px 8px}
-.lb-grid{display:grid;grid-template-columns:64px 1fr 30px;gap:6px;align-items:center}
-.lb-sugg{display:none;flex-direction:column;border:1px solid var(--border);border-radius:10px;background:#fff;max-height:160px;overflow-y:auto;box-shadow:0 6px 18px rgba(0,0,0,.08);z-index:20}
-.lb-sugg.open{display:flex}
-.sugg-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:0;border-bottom:1px solid #F3F4F6;background:#fff;cursor:pointer;text-align:left;width:100%;font-size:12.5px}
-.sugg-item:last-child{border-bottom:0}.sugg-item:hover{background:var(--accent-soft)}
-.sugg-left{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--text-main)}
-.sugg-dom{font-size:11.5px;color:var(--text-muted)}
-.rm-btn{width:30px;height:32px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text-muted);cursor:pointer;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
-.rm-btn:hover{color:#F43F5E;border-color:#FDA4AF;background:#FFF1F2}
-.err-msg{color:#F43F5E;font-size:12.5px}
-.prio-hint{font-size:11.5px;color:var(--text-muted)}
-@media(max-width:980px){.shell{grid-template-columns:200px minmax(0,1fr)}.sidebar-right{display:none}}
-@media(max-width:720px){.mobile-header{display:flex}.sidebar-left{display:none}.shell{grid-template-columns:1fr;padding:14px 12px 92px}.links-grid{grid-template-columns:1fr}.bottom-nav{display:flex}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINDMYMODELS — Creator Directory</title>
+  <meta name="description" content="FINDMYMODELS — Creator Directory featuring public links, social profiles, live search, filters, and deep-linked creator profiles." />
+  <link rel="canonical" href="https://findmymodels.netlify.app/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #F8F9FA;
+      --bg-card: #FFFFFF;
+      --border: #E5E7EB;
+      --text-main: #111827;
+      --text-muted: #6B7280;
+      --accent: #00AFF0;
+      --accent-hover: #0095CC;
+      --accent-soft: #E6F7FE;
+      --radius-card: 14px;
+      --radius-pill: 999px;
+      --navy: #0A1628;
+      --like-color: #F43F5E;
+      --like-bg: #FFF1F2;
+      --like-border: #FDA4AF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; font-size: inherit; }
+
+    /* Brand Header */
+    .brand-link { display: inline-flex; flex-direction: column; gap: 4px; }
+    .brand-logo-img { height: 34px; width: auto; max-width: 210px; display: block; object-fit: contain; }
+    .brand-wordmark { font-size: 21px; letter-spacing: -0.02em; line-height: 1; color: var(--navy); }
+    .brand-wordmark .w-find { font-weight: 800; }
+    .brand-wordmark .w-my { font-weight: 300; }
+    .brand-wordmark .w-models { font-weight: 700; color: var(--accent); }
+    .brand-sub { font-size: 9px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--navy); opacity: 0.85; }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mobile-header .brand-sub { letter-spacing: 0.22em; }
+    .mobile-header .brand-logo-img { height: 26px; max-width: 158px; }
+
+    /* Main 3-Column Shell */
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 88px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 620px) 300px;
+      gap: 24px;
+      align-items: start;
+      justify-content: center;
+    }
+
+    /* Sticky Sidebars */
+    .sidebar-left, .sidebar-right {
+      position: sticky;
+      top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      text-align: left;
+    }
+    .nav-btn:hover { background: var(--bg-app); }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent-hover); }
+    .nav-count {
+      margin-left: auto;
+      font-size: 12px;
+      background: var(--bg-app);
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+    .nav-btn.active .nav-count { background: #FFFFFF; color: var(--accent-hover); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-outline:hover { background: var(--bg-app); border-color: #D1D5DB; }
+
+    /* Lang Switcher */
+    .lang-row { display: flex; gap: 4px; flex-wrap: wrap; }
+    .lang-btn {
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+
+    /* Feed Controls */
+    .feed-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+    }
+    .search-bar input {
+      border: none;
+      outline: none;
+      width: 100%;
+      background: transparent;
+      color: var(--text-main);
+    }
+    .filter-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .filter-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-right: 4px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: #CBD5E1; background: var(--bg-app); }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-hover); }
+    .sort-select {
+      margin-left: auto;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Mini Platform Logo (15x15px inline) */
+    .mini-logo {
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #FFFFFF;
+      vertical-align: middle;
+    }
+    .mini-logo svg { width: 11px; height: 11px; display: block; }
+
+    /* Profile Card */
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+    .cover-wrap {
+      height: 124px;
+      width: 100%;
+      background: linear-gradient(135deg, #E6F7FE 0%, #DBEAFE 50%, #F3F4F6 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-body { padding: 0 18px 18px; }
+    .card-top-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .avatar-wrap {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 3px solid #FFFFFF;
+      margin-top: -36px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #0A1628 0%, #00AFF0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(10, 22, 40, 0.12);
+    }
+    .avatar-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .avatar-init {
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0.02em;
+      user-select: none;
+    }
+    .name-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .profile-name { margin: 0; font-size: 18px; font-weight: 800; color: var(--text-main); letter-spacing: -0.01em; }
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .pub-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: #475569;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .profile-handle { color: var(--text-muted); font-size: 13px; margin: 2px 0 8px; }
+    .bio { margin: 0 0 12px; color: var(--text-main); font-size: 14px; }
+
+    /* Pinned Post */
+    .pinned-post {
+      background: #FAFBFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .pinned-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .pinned-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 10px; margin-bottom: 8px; display: block; }
+    .pinned-caption { margin: 0; font-size: 13px; color: var(--text-main); }
+
+    /* Social Bar */
+    .social-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .action-btn:hover { background: var(--bg-app); }
+    .action-btn.liked { color: var(--like-color); background: var(--like-bg); border-color: var(--like-border); }
+    .action-btn.saved { color: var(--accent-hover); background: var(--accent-soft); border-color: var(--accent); }
+    .action-btn.share-btn { margin-left: auto; }
+
+    /* Links Box */
+    .links-box { display: flex; flex-direction: column; gap: 10px; }
+    .links-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .links-title { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+    .edit-links-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent-hover);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .edit-links-btn:hover { background: var(--accent-soft); }
+    .links-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #FFFFFF;
+      min-width: 0;
+    }
+    .link-anchor { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .link-text { display: flex; flex-direction: column; min-width: 0; }
+    .link-platform { font-size: 12px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .link-label { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .copy-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover { background: #E5E7EB; }
+
+    /* Right Sidebar Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .stat-box { background: var(--bg-app); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .stat-val { font-size: 18px; font-weight: 800; color: var(--navy); }
+    .stat-lbl { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    .credits-note { font-size: 11px; color: var(--text-muted); line-height: 1.45; margin: 0; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #FFFFFF;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
+    .icon-close { border: none; background: var(--bg-app); border-radius: 50%; width: 32px; height: 32px; font-size: 18px; cursor: pointer; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--text-main); }
+    .field input, .field textarea, .field select {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      outline: none;
+      background: #FFFFFF;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); }
+
+    /* Smart URL-first Link Builder */
+    .links-builder { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .link-builder-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #FAFBFC;
+      position: relative;
+    }
+    .link-builder-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: var(--navy); }
+    .link-builder-row { display: grid; grid-template-columns: 68px minmax(0, 1fr) 34px; gap: 8px; align-items: center; }
+    .prio-input { text-align: center; font-weight: 700; }
+    .detected-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+    }
+    .suggestions-box {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 100%;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      z-index: 20;
+      margin-top: 4px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+    .suggestion-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 12px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    .suggestion-item:last-child { border-bottom: none; }
+    .suggestion-item:hover { background: var(--accent-soft); }
+    .suggestion-domain { color: var(--text-muted); margin-left: auto; font-size: 11px; }
+    .remove-link-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: #EF4444;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #111827;
+      color: #FFFFFF;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Mobile Bottom Nav */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px;
+      z-index: 50;
+      justify-content: space-around;
+    }
+    .bottom-nav button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+    .bottom-nav button.active { color: var(--accent-hover); background: var(--accent-soft); }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-card);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 200px minmax(0, 1fr); }
+      .sidebar-right { display: none; }
+    }
+    @media (max-width: 720px) {
+      .mobile-header { display: flex; }
+      .bottom-nav { display: flex; }
+      .shell { grid-template-columns: 1fr; padding: 14px 12px 92px; }
+      .sidebar-left { display: none; }
+      .links-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-<header class="mobile-header">
-  <div class="brand" id="mBrand"><div class="brand-wordmark"><span class="w-find">FIND</span><span class="w-my">MY</span><span class="w-models">MODELS</span></div><div class="brand-sub">CREATOR DIRECTORY</div></div>
-  <div class="lang-sw compact" id="mLang"></div>
-</header>
-<div class="shell">
-  <aside class="sidebar-left"><div class="panel nav-card">
-    <div class="brand" id="dBrand"><div class="brand-wordmark"><span class="w-find">FIND</span><span class="w-my">MY</span><span class="w-models">MODELS</span></div><div class="brand-sub">CREATOR DIRECTORY</div></div>
-    <nav class="nav-list">
-      <button type="button" class="nav-btn active" id="navFeed"><span data-i18n="feed">Feed</span><span class="badge" id="cntFeed">0</span></button>
-      <button type="button" class="nav-btn" id="navSaved"><span data-i18n="saved">Saved</span><span class="badge" id="cntSaved">0</span></button>
-    </nav>
-    <button type="button" class="btn-primary" id="openModal">+ <span data-i18n="create">Create Profile</span></button>
-    <div class="lang-sw" id="dLang"></div>
-    <div style="font-size:11px;text-align:center;color:var(--text-muted)"><a href="https://findmymodels.netlify.app/" target="_blank" rel="noopener noreferrer">findmymodels.netlify.app</a></div>
-  </div></aside>
-  <main class="feed-col">
-    <section class="controls-card" id="controlsCard">
-      <div class="controls-top">
-        <input type="text" class="search-input" id="q" placeholder="Search name, @handle, bio, caption, platform..."/>
-        <select class="sort-select" id="sort"><option value="featured">Featured</option><option value="most_liked">Most Liked</option><option value="newest">Newest</option></select>
-      </div>
-      <div class="chip-row" id="pfChips"></div>
-      <div class="chip-row" id="ptChips"></div>
-    </section>
-    <div class="status-bar" id="statusBar"></div>
-    <section id="feed" style="display:flex;flex-direction:column;gap:16px"></section>
-  </main>
-  <aside class="sidebar-right">
-    <div class="panel"><h3 class="panel-title">Directory Stats</h3><div class="stats-grid">
-      <div class="stat-box"><div class="stat-val" id="stProfiles">0</div><div class="stat-lbl">Creators</div></div>
-      <div class="stat-box"><div class="stat-val" id="stLikes">0</div><div class="stat-lbl">Total Likes</div></div>
-      <div class="stat-box"><div class="stat-val" id="stSaved">0</div><div class="stat-lbl">Saved</div></div>
-      <div class="stat-box"><div class="stat-val" id="stVerified">0</div><div class="stat-lbl">Verified</div></div>
-    </div></div>
-    <div class="panel"><h3 class="panel-title">Most Liked</h3><div id="spot"></div></div>
-  </aside>
-</div>
-<nav class="bottom-nav">
-  <button type="button" class="b-btn active" id="mFeed">Feed</button>
-  <button type="button" class="b-btn" id="mSaved">Saved</button>
-  <button type="button" class="b-btn new" id="mNew">+ New</button>
-</nav>
+  <header class="mobile-header">
+    <a href="#top" class="brand-link" id="mobileBrandLink">
+      <img class="brand-logo-img" id="mobileLogoImg" alt="FINDMYMODELS" />
+      <span class="brand-sub">CREATOR DIRECTORY</span>
+    </a>
+    <div class="lang-row" id="mobileLangSwitcher"></div>
+  </header>
 
-<!-- Create Profile Modal -->
-<div class="modal-bg" id="modal"><div class="modal">
-  <div class="m-head"><strong id="createTitle">Create Profile</strong><button type="button" class="btn-secondary" id="closeModal">×</button></div>
-  <form id="cForm" class="m-body">
-    <div><label class="f-lbl">Name *</label><input class="f-in" id="fName" required/></div>
-    <div><label class="f-lbl">Handle *</label><input class="f-in" id="fHandle" required/></div>
-    <div><label class="f-lbl">Bio *</label><textarea class="f-ta" id="fBio" required></textarea></div>
-    <div><label class="f-lbl">Cover URL (optional)</label><input class="f-in" id="fCover" type="url" placeholder="https://"/></div>
-    <div><label class="f-lbl">Avatar URL (optional)</label><input class="f-in" id="fAvatar" type="url" placeholder="https://"/></div>
-    <label style="font-size:13px"><input type="checkbox" id="fVer"/> Verified badge</label>
-    <div><label class="f-lbl">Post Type</label><select class="f-sel" id="fType"><option value="image_text">Image + Text</option><option value="image">Image</option><option value="text">Text Only</option></select></div>
-    <div id="fImgWrap"><label class="f-lbl">Post Image URL</label><input class="f-in" id="fImg" type="url" placeholder="https://"/></div>
-    <div><label class="f-lbl">Caption</label><textarea class="f-ta" id="fCap"></textarea></div>
-    <div>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-        <label class="f-lbl" style="margin:0" id="cLinksLbl">Links (Priority 1 = first)</label>
-        <button type="button" class="btn-mini" id="cAddLinkBtn">+ Add link</button>
+  <div class="shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar-left">
+      <div class="panel">
+        <a href="#top" class="brand-link" id="desktopBrandLink">
+          <img class="brand-logo-img" id="desktopLogoImg" alt="FINDMYMODELS" />
+          <span class="brand-sub">CREATOR DIRECTORY</span>
+        </a>
+        <nav class="nav-list">
+          <button type="button" class="nav-btn active" id="navFeedBtn">
+            <span data-i18n="nav_feed">Feed</span>
+            <span class="nav-count" id="navFeedCount">0</span>
+          </button>
+          <button type="button" class="nav-btn" id="navSavedBtn">
+            <span data-i18n="nav_saved">Saved</span>
+            <span class="nav-count" id="navSavedCount">0</span>
+          </button>
+        </nav>
+        <div style="margin-top:14px;">
+          <button type="button" class="btn-primary" id="openCreateBtn">+ <span data-i18n="create_profile">Create Profile</span></button>
+        </div>
+        <div style="margin-top:14px;" class="lang-row" id="desktopLangSwitcher"></div>
       </div>
-      <div class="prio-hint" id="cPrioHint">Paste a URL or type a platform name for instant detection & suggestions.</div>
-      <div class="link-builder" id="cLinkBuilder" style="margin-top:6px"></div>
+    </aside>
+
+    <!-- Center Feed -->
+    <main class="feed-col">
+      <div class="search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" data-i18n-placeholder="search_placeholder" placeholder="Search name, @handle, bio, caption, platform..." />
+      </div>
+
+      <section class="filter-block">
+        <div class="filter-row" id="platformChips"></div>
+        <div class="filter-row">
+          <span class="filter-label" data-i18n="filter_post_type">Post</span>
+          <div id="postTypeChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          <select id="sortSelect" class="sort-select" aria-label="Sort">
+            <option value="featured" data-i18n="sort_featured">Featured</option>
+            <option value="liked" data-i18n="sort_most_liked">Most Liked</option>
+            <option value="newest" data-i18n="sort_newest">Newest</option>
+          </select>
+        </div>
+      </section>
+
+      <div id="feedContainer"></div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="sidebar-right">
+      <div class="panel">
+        <div class="links-title" data-i18n="directory_stats">DIRECTORY STATS</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="statCreators">0</div>
+            <div class="stat-lbl" data-i18n="stat_creators">Creators</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statLikes">0</div>
+            <div class="stat-lbl" data-i18n="stat_likes">Total Likes</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statSaved">0</div>
+            <div class="stat-lbl" data-i18n="stat_saved">Saved</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statPublic">0</div>
+            <div class="stat-lbl" data-i18n="stat_public">Public</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="credits-note">Photos: Wikimedia Commons (CC / Public Domain) · Unofficial public links directory</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="bottom-nav">
+    <button type="button" id="mNavFeed" class="active" data-i18n="nav_feed">Feed</button>
+    <button type="button" id="mNavSaved" data-i18n="nav_saved">Saved</button>
+    <button type="button" id="mNavNew">+ <span data-i18n="mobile_new">New</span></button>
+  </nav>
+
+  <!-- Create Profile Modal -->
+  <div class="modal-backdrop" id="createModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 data-i18n="create_profile">Create Profile</h2>
+        <button type="button" class="icon-close" data-close="createModal">&times;</button>
+      </div>
+      <form id="createForm">
+        <div class="field">
+          <label data-i18n="lbl_name">Name</label>
+          <input type="text" id="cpName" required maxlength="60" placeholder="Alex Rivera" />
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_handle">Handle (without @)</label>
+          <input type="text" id="cpHandle" required maxlength="40" placeholder="alexrivera" />
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_bio">Bio</label>
+          <textarea id="cpBio" rows="2" maxlength="220" placeholder="Creator bio..."></textarea>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_avatar">Avatar URL (optional)</label>
+          <input type="url" id="cpAvatar" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_caption">Pinned post caption</label>
+          <input type="text" id="cpCaption" maxlength="220" placeholder="Official links & updates." />
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_links">Links (URL-first · Priority 1 = top)</label>
+          <div class="links-builder" id="createLinksBuilder"></div>
+          <button type="button" class="btn-outline" id="addCreateLinkBtn">+ <span data-i18n="add_link">Add link</span></button>
+        </div>
+        <button type="submit" class="btn-primary" data-i18n="save_profile">Save Profile</button>
+      </form>
     </div>
-    <div id="fErr" class="err-msg"></div>
-  </form>
-  <div class="m-foot"><button type="button" class="btn-secondary" id="cancelModal">Cancel</button><button type="submit" form="cForm" class="btn-primary">Publish</button></div>
-</div></div>
+  </div>
 
-<!-- Edit / Reorder Links Modal -->
-<div class="modal-bg" id="editLinksModal"><div class="modal">
-  <div class="m-head"><strong id="elTitle">Edit Links</strong><button type="button" class="btn-secondary" id="closeElModal">×</button></div>
-  <form id="elForm" class="m-body">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-      <div class="prio-hint" id="elHint">Paste a URL or type a platform name. Priority 1 = first on top.</div>
-      <button type="button" class="btn-mini" id="elAddLinkBtn">+ Add link</button>
+  <!-- Edit Links Modal -->
+  <div class="modal-backdrop" id="editLinksModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="editLinksTitle">Edit Links</h2>
+        <button type="button" class="icon-close" data-close="editLinksModal">&times;</button>
+      </div>
+      <form id="editLinksForm">
+        <input type="hidden" id="editProfileId" />
+        <div class="links-builder" id="editLinksBuilder"></div>
+        <button type="button" class="btn-outline" id="addEditLinkBtn" style="margin-bottom:12px;">+ <span data-i18n="add_link">Add link</span></button>
+        <button type="submit" class="btn-primary" data-i18n="save_links">Save Links</button>
+      </form>
     </div>
-    <div class="link-builder" id="elLinkBuilder"></div>
-    <div id="elErr" class="err-msg"></div>
-  </form>
-  <div class="m-foot"><button type="button" class="btn-secondary" id="cancelElModal">Cancel</button><button type="submit" form="elForm" class="btn-primary" id="elSaveBtn">Save Links</button></div>
-</div></div>
+  </div>
 
-<div class="toast" id="toast"></div>
-<script>
-(function(){
-'use strict';
-const KEYS={profiles:'fmm_profiles_v1',saved:'fmm_saved_v1',liked:'fmm_liked_v1',likeCounts:'fmm_like_counts_v1',lang:'fmm_lang_v1'};
-const HOST='https://findmymodels.netlify.app/';
-// General clean platforms shown by default in filter chips
-const GENERAL_PLATFORMS=[
-  {id:'instagram',name:'Instagram',domain:'instagram.com',bg:'linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)',fg:'#FFFFFF',abbr:'IG'},
-  {id:'tiktok',name:'TikTok',domain:'tiktok.com',bg:'#111827',fg:'#FFFFFF',abbr:'TT'},
-  {id:'x',name:'X (Twitter)',domain:'x.com',alt:['twitter.com'],bg:'#111827',fg:'#FFFFFF',abbr:'X'},
-  {id:'youtube',name:'YouTube',domain:'youtube.com',alt:['youtu.be'],bg:'#FF0000',fg:'#FFFFFF',abbr:'YT'},
-  {id:'threads',name:'Threads',domain:'threads.net',bg:'#111827',fg:'#FFFFFF',abbr:'@'},
-  {id:'facebook',name:'Facebook',domain:'facebook.com',alt:['fb.com'],bg:'#1877F2',fg:'#FFFFFF',abbr:'f'},
-  {id:'telegram',name:'Telegram',domain:'telegram.org',alt:['t.me'],bg:'#26A5E4',fg:'#FFFFFF',abbr:'TG'},
-  {id:'whatsapp_group',name:'WhatsApp Group',domain:'whatsapp.com',alt:['chat.whatsapp.com','wa.me'],bg:'#25D366',fg:'#FFFFFF',abbr:'WA'},
-  {id:'soundcloud',name:'SoundCloud',domain:'soundcloud.com',bg:'#FF5500',fg:'#FFFFFF',abbr:'SC'},
-  {id:'twitch',name:'Twitch',domain:'twitch.tv',bg:'#9146FF',fg:'#FFFFFF',abbr:'TW'},
-  {id:'web',name:'Web',domain:'',bg:'#0A1628',fg:'#FFFFFF',abbr:'W'},
-  {id:'onlyfans',name:'OnlyFans',domain:'onlyfans.com',bg:'#00AFF0',fg:'#FFFFFF',abbr:'OF'},
-  {id:'fansly',name:'Fansly',domain:'fansly.com',bg:'#1FA2F3',fg:'#FFFFFF',abbr:'FY'},
-  {id:'patreon',name:'Patreon',domain:'patreon.com',bg:'#FF424D',fg:'#FFFFFF',abbr:'P'},
-  {id:'manyvids',name:'ManyVids',domain:'manyvids.com',bg:'#E11D48',fg:'#FFFFFF',abbr:'MV'},
-  {id:'loyalfans',name:'LoyalFans',domain:'loyalfans.com',bg:'#0EA5E9',fg:'#FFFFFF',abbr:'LF'},
-  {id:'discord',name:'Discord',domain:'discord.gg',alt:['discord.com'],bg:'#5865F2',fg:'#FFFFFF',abbr:'DC'}
-];
-// Extra catalog for auto-detection & clickable suggestions (NOT shown in default chips)
-const EXTRA_CATALOG=[
-  {id:'pornhub',name:'Pornhub',domain:'pornhub.com',bg:'#111827',fg:'#FF9000',abbr:'PH'},
-  {id:'xvideos',name:'XVideos',domain:'xvideos.com',bg:'#DE2600',fg:'#FFFFFF',abbr:'XV'},
-  {id:'xhamster',name:'xHamster',domain:'xhamster.com',bg:'#E34429',fg:'#FFFFFF',abbr:'xH'},
-  {id:'xnxx',name:'XNXX',domain:'xnxx.com',bg:'#0044CC',fg:'#FFFFFF',abbr:'XX'},
-  {id:'youporn',name:'YouPorn',domain:'youporn.com',bg:'#EC4899',fg:'#FFFFFF',abbr:'YP'},
-  {id:'linktree',name:'Linktree',domain:'linktr.ee',bg:'#39E09B',fg:'#0A1628',abbr:'LT'},
-  {id:'kick',name:'Kick',domain:'kick.com',bg:'#53FC18',fg:'#0A1628',abbr:'K'}
-];
-const ALL_CATALOG=GENERAL_PLATFORMS.concat(EXTRA_CATALOG);
-const PF_MAP={};ALL_CATALOG.forEach(p=>{PF_MAP[p.id]=p});
-function pfLabel(id){const k=String(id||'web').trim();return (PF_MAP[k.toLowerCase()]||{}).name||k}
-function capitalize(s){return s?s.charAt(0).toUpperCase()+s.slice(1):''}
-function detectFromUrl(raw){
-  const str=String(raw||'').trim();
-  if(!validHttp(str))return null;
-  let host='';
-  try{host=new URL(str).hostname.toLowerCase().replace(/^www\./,'')}catch(e){return null}
-  for(let i=0;i<ALL_CATALOG.length;i++){
-    const p=ALL_CATALOG[i];
-    if(!p.domain)continue;
-    if(host===p.domain||host.endsWith('.'+p.domain))return {id:p.id,name:p.name,domain:p.domain};
-    if(Array.isArray(p.alt)&&p.alt.some(a=>host===a||host.endsWith('.'+a)))return {id:p.id,name:p.name,domain:p.domain};
-  }
-  const root=host.split('.')[0]||host;
-  return {id:capitalize(root),name:capitalize(root),domain:host};
-}
-const I18N={
-  en:{feed:'Feed',saved:'Saved',create:'Create Profile',profile:'Profile',back:'← Back to Feed',save:'Save',savedBtn:'Saved',share:'Share',copy:'Copy',copied:'Copied',all:'All',image_text:'Image + Text',image:'Image',text:'Text Only',pinned:'PINNED POST (1/1)',find:'WHERE TO FIND ME',edit_links:'Edit Links',add_link:'+ Add link',save_links:'Save Links',priority:'Priority',next_link:'Next link',url_ph:'Paste URL or type platform name...',lbl_ph:'Optional label (@handle)',prio_hint:'Paste a URL or type a platform name for auto-detect & suggestions. Priority 1 = first.',links_updated:'Links order updated!',err_url:'Enter a valid URL starting with http:// or https://'},
-  es:{feed:'Feed',saved:'Guardados',create:'Crear Perfil',profile:'Perfil',back:'← Volver al Feed',save:'Guardar',savedBtn:'Guardado',share:'Compartir',copy:'Copiar',copied:'Copiado',all:'Todos',image_text:'Imagen + Texto',image:'Imagen',text:'Solo Texto',pinned:'PINNED POST (1/1)',find:'WHERE TO FIND ME',edit_links:'Ordenar links',add_link:'+ Añadir enlace',save_links:'Guardar links',priority:'Prioridad',next_link:'Siguiente link',url_ph:'Pega la URL o escribe la plataforma...',lbl_ph:'Etiqueta opcional (@usuario)',prio_hint:'Pega una URL o escribe el nombre para autodetección y sugerencias. Prioridad 1 = primero.',links_updated:'¡Orden de links actualizado!',err_url:'Ingresa una URL válida que empiece por http:// o https://'},
-  pt:{feed:'Feed',saved:'Salvos',create:'Criar Perfil',profile:'Perfil',back:'← Voltar ao Feed',save:'Salvar',savedBtn:'Salvo',share:'Compartilhar',copy:'Copiar',copied:'Copiado',all:'Todos',image_text:'Imagem + Texto',image:'Imagem',text:'Só Texto',pinned:'PINNED POST (1/1)',find:'WHERE TO FIND ME',edit_links:'Ordenar links',add_link:'+ Adicionar link',save_links:'Salvar links',priority:'Prioridade',next_link:'Próximo link',url_ph:'Cole a URL ou digite a plataforma...',lbl_ph:'Rótulo opcional (@usuario)',prio_hint:'Cole uma URL ou digite o nome para detecção automática e sugestões. Prioridade 1 = primeiro.',links_updated:'Ordem dos links atualizada!',err_url:'Digite uma URL válida começando com http:// ou https://'},
-  fr:{feed:'Feed',saved:'Enregistrés',create:'Créer un Profil',profile:'Profil',back:'← Retour au Feed',save:'Enregistrer',savedBtn:'Enregistré',share:'Partager',copy:'Copiar',copied:'Copié',all:'Tous',image_text:'Image + Texte',image:'Image',text:'Texte seul',pinned:'PINNED POST (1/1)',find:'WHERE TO FIND ME',edit_links:'Modifier liens',add_link:'+ Ajouter un lien',save_links:'Enregistrer liens',priority:'Priorité',next_link:'Lien suivant',url_ph:'Collez une URL ou tapez une plateforme...',lbl_ph:'Libellé optionnel (@pseudo)',prio_hint:'Collez une URL ou tapez un nom pour détection et suggestions. Priorité 1 = premier.',links_updated:'Ordre des liens mis à jour !',err_url:'Entrez une URL valide commençant par http:// ou https://'}
-};
-const SEED_PROFILES=[
-  {id:'aria-vale',name:'Aria Vale',handle:'ariavale',verified:true,likes:1284,bio:'Editorial fashion creator, lookbook stylist & daylight studio photographer.',cover:'',avatar:'',post:{type:'image_text',image:'',caption:'New daylight studio series just dropped. Clean silhouettes, soft shadows, and full breakdown linked below.'},links:[{platform:'instagram',label:'@ariavale',url:HOST+'#profile=aria-vale',priority:1},{platform:'x',label:'@ariavale',url:HOST+'#profile=aria-vale',priority:2},{platform:'tiktok',label:'@ariavale',url:HOST+'#profile=aria-vale',priority:3},{platform:'threads',label:'@ariavale',url:HOST+'#profile=aria-vale',priority:4}]},
-  {id:'kai-morrison',name:'Kai Morrison',handle:'kaimorrison',verified:true,likes:942,bio:'Electronic producer & live modular synth performer.',cover:'',avatar:'',post:{type:'image',image:'',caption:''},links:[{platform:'soundcloud',label:'Kai Morrison',url:HOST+'#profile=kai-morrison',priority:1},{platform:'youtube',label:'Kai Synth Lab',url:HOST+'#profile=kai-morrison',priority:2},{platform:'twitch',label:'kaimorrison',url:HOST+'#profile=kai-morrison',priority:3}]},
-  {id:'sofia-reyes',name:'Sofía Reyes',handle:'sofiareyes',verified:true,likes:1560,bio:'Creative director & minimalist lifestyle storyteller.',cover:'',avatar:'',post:{type:'text',image:'',caption:'Open casting & collaboration window for Q1 is officially live. Reach out through my links below.'},links:[{platform:'instagram',label:'@sofiareyes',url:HOST+'#profile=sofia-reyes',priority:1},{platform:'youtube',label:'Sofía Reyes',url:HOST+'#profile=sofia-reyes',priority:2},{platform:'web',label:'findmymodels.netlify.app',url:HOST,priority:3}]},
-  {id:'lucas-bennett',name:'Lucas Bennett',handle:'lucasbennett',verified:false,likes:615,bio:'Fitness portrait creator & movement coach.',cover:'',avatar:'',post:{type:'image_text',image:'',caption:'Morning mobility sequence filmed in 20 minutes before sunrise. Single-light setup.'},links:[{platform:'tiktok',label:'@lucasbennett',url:HOST+'#profile=lucas-bennett',priority:1},{platform:'twitch',label:'lucasbennett',url:HOST+'#profile=lucas-bennett',priority:2},{platform:'web',label:'findmymodels.netlify.app',url:HOST,priority:3}]}
-];
-const FALLBACK_IMG='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260"><rect width="600" height="260" fill="#E6F7FE"/><text x="50%" y="52%" text-anchor="middle" font-family="Inter,sans-serif" font-size="28" font-weight="800" fill="#0A1628">FINDMYMODELS</text></svg>');
-function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
-function validHttp(u){try{const p=new URL(String(u||'').trim());return p.protocol==='http:'||p.protocol==='https:'}catch(e){return false}}
-function rd(k,f){try{const r=localStorage.getItem(k);return r?JSON.parse(r):f}catch(e){return f}}
-function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function getHashProfileId(){const m=(location.hash||'').match(/#profile=([^&]+)/i);return m?decodeURIComponent(m[1]):null}
-function sortLinks(links){
-  const arr=Array.isArray(links)?links:[];
-  return arr.map((l,i)=>({l,i,pr:Number.isFinite(Number(l&&l.priority))&&Number(l.priority)>=1?Number(l.priority):Number.MAX_SAFE_INTEGER}))
-    .sort((a,b)=>a.pr!==b.pr?a.pr-b.pr:a.i-b.i)
-    .map(x=>x.l);
-}
-const navL=(navigator.language||'en').slice(0,2).toLowerCase();
-const state={profiles:rd(KEYS.profiles,SEED_PROFILES),saved:rd(KEYS.saved,[]),liked:rd(KEYS.liked,[]),likeCounts:rd(KEYS.likeCounts,{}),lang:I18N[rd(KEYS.lang,'')]?rd(KEYS.lang,''):(I18N[navL]?navL:'en'),view:'feed',q:'',pf:'all',pt:'all',sort:'featured',activeProfileId:getHashProfileId(),editingProfileId:null};
-function getLikeCount(p){if(state.likeCounts&&Object.prototype.hasOwnProperty.call(state.likeCounts,p.id))return Number(state.likeCounts[p.id])||0;return Number(p.likes)||0}
-function t(k){return (I18N[state.lang]||I18N.en)[k]||I18N.en[k]||k}
-let tt;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2200)}
-function copy(txt,msg){if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast(msg||t('copied'))).catch(()=>toast(msg||t('copied')));else toast(msg||t('copied'))}
-function miniLogoHtml(p){
-  const k=String(p||'').toLowerCase(),info=PF_MAP[k];
-  const bg=info?info.bg:'#00AFF0',fg=info?info.fg:'#FFFFFF';
-  const s=`width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="${fg}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"`;
-  let inner='';
-  if(k==='instagram')inner=`<svg ${s}><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>`;
-  else if(k==='youtube')inner=`<svg ${s}><polygon points="8 5 19 12 8 19 8 5" fill="${fg}" stroke="none"/></svg>`;
-  else if(k==='x')inner=`<svg ${s}><path d="M5 5l14 14M19 5L5 19"/></svg>`;
-  else if(k==='tiktok')inner=`<svg ${s}><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>`;
-  else if(k==='telegram')inner=`<svg ${s}><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2" fill="${fg}" stroke="none"/></svg>`;
-  else if(k==='whatsapp_group')inner=`<svg ${s}><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
-  else if(k==='soundcloud')inner=`<svg ${s}><path d="M4 16v-3M8 16V9M12 16V7M16 16v-5M20 16v-2"/></svg>`;
-  else if(k==='twitch')inner=`<svg ${s}><path d="M21 2H3v16h5v4l4-4h5l4-4V2z"/></svg>`;
-  else if(k==='facebook')inner=`<svg ${s}><path d="M16 3h-2a4 4 0 0 0-4 4v3H7v3h3v8h3v-8h3l1-3h-4V7a1 1 0 0 1 1-1h2z" fill="${fg}" stroke="none"/></svg>`;
-  else if(k==='threads')inner=`<svg ${s}><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>`;
-  else if(k==='web')inner=`<svg ${s}><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>`;
-  else if(k==='discord')inner=`<svg width="11" height="11" viewBox="0 0 24 24" fill="${fg}" stroke="none"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>`;
-  else if(info)inner=`<span>${esc(info.abbr)}</span>`;
-  else inner=`<svg ${s}><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
-  return `<span class="mini-logo" style="background:${bg};color:${fg}" aria-hidden="true">${inner}</span>`;
-}
-function initials(n){return String(n||'FM').split(/\s+/).map(w=>w[0]||'').join('').toUpperCase().slice(0,2)}
-function addLinkRow(container,data){
-  const idx=container.children.length+1;
-  const prio=(data&&Number.isFinite(Number(data.priority))&&Number(data.priority)>=1)?Number(data.priority):idx;
-  const initPlat=(data&&data.platform)?String(data.platform):'';
-  const initUrl=(data&&data.url)?String(data.url):'';
-  const initLbl=(data&&data.label)?String(data.label):'';
-  const row=document.createElement('div');
-  row.className='lb-row';
-  row.dataset.plat=initPlat;
-  row.innerHTML=
-    `<div class="lb-top">`+
-      `<span class="lb-row-title">${esc(t('next_link'))} #${idx}</span>`+
-      `<span class="lb-det" data-det="1">${initPlat?miniLogoHtml(initPlat)+'<span>'+esc(pfLabel(initPlat))+'</span>':'<span>Web / Auto</span>'}</span>`+
-    `</div>`+
-    `<div class="lb-grid">`+
-      `<input type="number" min="1" step="1" class="f-in lb-prio-in" title="${esc(t('priority'))}" placeholder="#" value="${esc(prio)}" aria-label="${esc(t('priority'))}"/>`+
-      `<input type="text" class="f-in lb-main-in" placeholder="${esc(t('url_ph'))}" value="${esc(initUrl)}" autocomplete="off"/>`+
-      `<button type="button" class="rm-btn" aria-label="Remove">×</button>`+
-    `</div>`+
-    `<div class="lb-sugg"></div>`+
-    `<input type="text" class="f-in lb-lbl-in" placeholder="${esc(t('lbl_ph'))}" value="${esc(initLbl)}"/>`;
-  const mainIn=row.querySelector('.lb-main-in');
-  const detEl=row.querySelector('[data-det]');
-  const suggEl=row.querySelector('.lb-sugg');
-  function updateBadge(id,label){
-    row.dataset.plat=id||'';
-    detEl.innerHTML=id?(miniLogoHtml(id)+'<span>'+esc(label||pfLabel(id))+'</span>'):'<span>Web / Auto</span>';
-  }
-  function closeSugg(){suggEl.classList.remove('open');suggEl.innerHTML=''}
-  function handleInput(){
-    const val=mainIn.value.trim();
-    if(!val){updateBadge('','');closeSugg();return}
-    if(validHttp(val)){
-      const det=detectFromUrl(val);
-      if(det)updateBadge(det.id,det.name);
-      closeSugg();
-      return;
-    }
-    const low=val.toLowerCase();
-    const matches=ALL_CATALOG.filter(p=>p.domain&&(p.name.toLowerCase().includes(low)||p.id.toLowerCase().includes(low)||p.domain.toLowerCase().includes(low))).slice(0,6);
-    if(matches.length){
-      suggEl.innerHTML=matches.map(p=>
-        `<button type="button" class="sugg-item" data-sid="${esc(p.id)}" data-sdom="${esc(p.domain)}" data-sname="${esc(p.name)}">`+
-          `<span class="sugg-left">${miniLogoHtml(p.id)}<span>${esc(p.name)}</span></span>`+
-          `<span class="sugg-dom">${esc(p.domain)}</span>`+
-        `</button>`
-      ).join('');
-      suggEl.classList.add('open');
-      if(matches[0])updateBadge(matches[0].id,matches[0].name);
-    }else{
-      closeSugg();
-      updateBadge(val,val);
-    }
-  }
-  mainIn.addEventListener('input',handleInput);
-  mainIn.addEventListener('paste',()=>setTimeout(handleInput,0));
-  suggEl.addEventListener('click',e=>{
-    const item=e.target.closest('.sugg-item');if(!item)return;
-    const sid=item.dataset.sid,sdom=item.dataset.sdom,sname=item.dataset.sname;
-    mainIn.value='https://'+sdom+'/';
-    updateBadge(sid,sname);
-    closeSugg();
-    mainIn.focus();
-  });
-  row.querySelector('.rm-btn').addEventListener('click',()=>row.remove());
-  container.appendChild(row);
-}
-function collectLinks(container){
-  const rows=container.querySelectorAll('.lb-row');
-  const out=[];
-  for(let i=0;i<rows.length;i++){
-    const r=rows[i];
-    const url=r.querySelector('.lb-main-in').value.trim();
-    if(!url)continue;
-    if(!validHttp(url))return {error:t('err_url')};
-    const det=detectFromUrl(url);
-    const plat=(det&&det.id)||r.dataset.plat||'web';
-    const prRaw=parseInt(r.querySelector('.lb-prio-in').value,10);
-    const priority=(Number.isFinite(prRaw)&&prRaw>=1)?prRaw:(i+1);
-    const label=r.querySelector('.lb-lbl-in').value.trim()||url.replace(/^https?:\/\//,'');
-    out.push({platform:plat,label,url,priority});
-  }
-  return {links:sortLinks(out)};
-}
-function filtered(){
-  if(state.activeProfileId){const f=state.profiles.find(p=>p.id===state.activeProfileId);return f?[f]:[]}
-  let l=state.profiles.slice();
-  if(state.view==='saved')l=l.filter(p=>state.saved.includes(p.id));
-  if(state.pf!=='all')l=l.filter(p=>(p.links||[]).some(x=>String(x.platform||'').toLowerCase()===state.pf));
-  if(state.pt!=='all')l=l.filter(p=>p.post&&p.post.type===state.pt);
-  const q=state.q.trim().toLowerCase();
-  if(q)l=l.filter(p=>[p.name,p.handle,p.bio,p.post&&p.post.caption,(p.links||[]).map(x=>x.platform+' '+pfLabel(x.platform)+' '+x.label).join(' ')].join(' ').toLowerCase().includes(q));
-  if(state.sort==='most_liked')l.sort((a,b)=>getLikeCount(b)-getLikeCount(a));
-  if(state.sort==='newest')l.reverse();
-  return l;
-}
-function render(){
-  const langHtml=['en','es','pt','fr'].map(c=>`<button type="button" class="lang-btn${state.lang===c?' active':''}" data-lang="${c}">${c.toUpperCase()}</button>`).join('');
-  document.getElementById('dLang').innerHTML=langHtml;document.getElementById('mLang').innerHTML=langHtml;
-  document.getElementById('cPrioHint').textContent=t('prio_hint');
-  document.getElementById('cAddLinkBtn').textContent=t('add_link');
-  document.getElementById('elTitle').textContent=t('edit_links');
-  document.getElementById('elHint').textContent=t('prio_hint');
-  document.getElementById('elAddLinkBtn').textContent=t('add_link');
-  document.getElementById('elSaveBtn').textContent=t('save_links');
-  // ONLY general clean platforms shown in default filter chips
-  document.getElementById('pfChips').innerHTML='<span class="chip-lbl">Platform</span>'+`<button type="button" class="chip${state.pf==='all'?' active':''}" data-pf="all">${t('all')}</button>`+GENERAL_PLATFORMS.map(p=>`<button type="button" class="chip${state.pf===p.id?' active':''}" data-pf="${esc(p.id)}">${miniLogoHtml(p.id)}<span>${esc(p.name)}</span></button>`).join('');
-  document.getElementById('ptChips').innerHTML='<span class="chip-lbl">Post</span>'+['all','image_text','image','text'].map(x=>`<button type="button" class="chip${state.pt===x?' active':''}" data-pt="${x}">${t(x)}</button>`).join('');
-  const list=filtered();
-  document.getElementById('cntFeed').textContent=state.profiles.length;
-  document.getElementById('cntSaved').textContent=state.saved.length;
-  document.getElementById('stProfiles').textContent=state.profiles.length;
-  document.getElementById('stLikes').textContent=state.profiles.reduce((s,p)=>s+getLikeCount(p),0).toLocaleString();
-  document.getElementById('stSaved').textContent=state.saved.length;
-  document.getElementById('stVerified').textContent=state.profiles.filter(p=>p.verified).length;
-  document.getElementById('controlsCard').style.display=state.activeProfileId?'none':'flex';
-  document.getElementById('statusBar').innerHTML=state.activeProfileId?`<span>Viewing profile</span><button type="button" class="btn-secondary" id="backBtn">${esc(t('back'))}</button>`:`<span>Showing ${list.length} creator(s)</span>`;
-  document.getElementById('spot').innerHTML=state.profiles.slice().sort((a,b)=>getLikeCount(b)-getLikeCount(a)).slice(0,4).map(p=>`<button type="button" class="spot-item" data-open="${esc(p.id)}"><span class="spot-av">${esc(initials(p.name))}</span><span style="min-width:0;flex:1"><div style="font-size:13px;font-weight:600">${esc(p.name)}</div><div style="font-size:11.5px;color:var(--text-muted)">@${esc(p.handle)}</div></span><span style="font-size:12px;color:var(--text-muted)">♥ ${getLikeCount(p).toLocaleString()}</span></button>`).join('');
-  document.getElementById('feed').innerHTML=list.length?list.map(p=>{
-    const liked=state.liked.includes(p.id),saved=state.saved.includes(p.id),isS=state.activeProfileId===p.id;
-    const pt=p.post||{type:'text',image:'',caption:''};
-    const showImg=pt.type==='image_text'||pt.type==='image';
-    const imgSrc=validHttp(pt.image)?pt.image:FALLBACK_IMG;
-    const cov=validHttp(p.cover)?`<img src="${esc(p.cover)}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'"/>`:'';
-    const av=validHttp(p.avatar)?`<img src="${esc(p.avatar)}" alt="" onerror="this.remove()"/>`:esc(initials(p.name));
-    const sortedLinks=sortLinks(p.links);
-    return `<article class="profile-card"><div class="cover-wrap">${cov}</div><div class="card-body">
-      <div class="top-row"><div class="avatar-wrap">${av}</div><button type="button" class="btn-secondary" data-prof="${esc(p.id)}">${esc(isS?t('back'):t('profile'))}</button></div>
-      <div class="name-row"><h2 class="p-name">${esc(p.name)}</h2>${p.verified?'<span class="verified">✓</span>':''}</div>
-      <div class="p-handle">@${esc(p.handle)}</div><p class="bio">${esc(p.bio)}</p>
-      <div class="pinned-post"><div class="pinned-lbl">${esc(t('pinned'))}</div>${pt.caption?`<p class="post-cap">${esc(pt.caption)}</p>`:''}${showImg?`<img class="post-img" src="${esc(imgSrc)}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'"/>`:''}</div>
-      <div class="social-bar">
-        <button type="button" class="s-btn like${liked?' active':''}" data-like="${esc(p.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>${getLikeCount(p).toLocaleString()}</span></button>
-        <button type="button" class="s-btn save${saved?' active':''}" data-save="${esc(p.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>${esc(saved?t('savedBtn'):t('save'))}</span></button>
-        <button type="button" class="s-btn share" data-share="${esc(p.id)}">${esc(t('share'))}</button>
-      </div>
-      <div class="links-head">
-        <div class="links-title">${esc(t('find'))}</div>
-        <button type="button" class="btn-mini" data-edit-links="${esc(p.id)}">${esc(t('edit_links'))}</button>
-      </div>
-      <div class="links-grid">${sortedLinks.map(l=>{const u=validHttp(l.url)?l.url:'#';return `<div class="link-item"><a class="link-a" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span class="link-ico">${miniLogoHtml(l.platform)}</span><span class="link-txt"><span class="link-pf-row">${miniLogoHtml(l.platform)}<span class="link-pf">${esc(pfLabel(l.platform))}</span></span><span class="link-lb">${esc(l.label||u)}</span></span></a><button type="button" class="copy-btn" data-copy="${esc(u)}">${esc(t('copy'))}</button></div>`}).join('')}</div>
-    </div></article>`;
-  }).join(''):'<div class="panel" style="text-align:center;color:var(--text-muted)">No matching creators.</div>';
-}
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.lang){state.lang=b.dataset.lang;wr(KEYS.lang,state.lang);render()}
-  else if(b.dataset.pf){state.pf=b.dataset.pf;render()}
-  else if(b.dataset.pt){state.pt=b.dataset.pt;render()}
-  else if(b.dataset.editLinks){openEditLinks(b.dataset.editLinks)}
-  else if(b.dataset.prof||b.dataset.open){const id=b.dataset.prof||b.dataset.open;if(state.activeProfileId===id){state.activeProfileId=null;history.replaceState(null,'',location.pathname)}else{state.activeProfileId=id;location.hash='profile='+encodeURIComponent(id)}render()}
-  else if(b.id==='backBtn'){state.activeProfileId=null;history.replaceState(null,'',location.pathname);render()}
-  else if(b.dataset.like){const id=b.dataset.like,p=state.profiles.find(x=>x.id===id),c=getLikeCount(p),i=state.liked.indexOf(id);if(i>=0){state.liked.splice(i,1);state.likeCounts[id]=Math.max(0,c-1)}else{state.liked.push(id);state.likeCounts[id]=c+1}wr(KEYS.liked,state.liked);wr(KEYS.likeCounts,state.likeCounts);render()}
-  else if(b.dataset.save){const id=b.dataset.save,i=state.saved.indexOf(id);if(i>=0)state.saved.splice(i,1);else state.saved.push(id);wr(KEYS.saved,state.saved);render()}
-  else if(b.dataset.share){const u=location.origin+location.pathname+'#profile='+encodeURIComponent(b.dataset.share);if(navigator.share)navigator.share({title:'FINDMYMODELS',url:u}).catch(()=>copy(u,'Profile link copied!'));else copy(u,'Profile link copied!')}
-  else if(b.dataset.copy){copy(b.dataset.copy,t('copied'))}
-});
-document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;render()});
-document.getElementById('sort').addEventListener('change',e=>{state.sort=e.target.value;render()});
-const goF=()=>{state.view='feed';state.activeProfileId=null;history.replaceState(null,'',location.pathname);render()};
-const goS=()=>{state.view='saved';state.activeProfileId=null;history.replaceState(null,'',location.pathname);render()};
-['navFeed','mFeed','dBrand','mBrand'].forEach(id=>document.getElementById(id).addEventListener('click',goF));
-['navSaved','mSaved'].forEach(id=>document.getElementById(id).addEventListener('click',goS));
+  <div class="toast" id="toast"></div>
 
-const modal=document.getElementById('modal'),ft=document.getElementById('fType'),cBuilder=document.getElementById('cLinkBuilder');
-const togImg=()=>{document.getElementById('fImgWrap').style.display=ft.value==='text'?'none':'block'};
-ft.addEventListener('change',togImg);
-document.getElementById('cAddLinkBtn').addEventListener('click',()=>addLinkRow(cBuilder,null));
-['openModal','mNew'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{
-  document.getElementById('cForm').reset();document.getElementById('fErr').textContent='';
-  cBuilder.innerHTML='';addLinkRow(cBuilder,{priority:1});
-  togImg();modal.classList.add('open');
-}));
-['closeModal','cancelModal'].forEach(id=>document.getElementById(id).addEventListener('click',()=>modal.classList.remove('open')));
-document.getElementById('cForm').addEventListener('submit',e=>{
-  e.preventDefault();const err=document.getElementById('fErr');err.textContent='';
-  const name=fName.value.trim(),handle=fHandle.value.trim().replace(/^@+/,''),bio=fBio.value.trim();
-  if(!name||!handle||!bio){err.textContent='Fill in Name, Handle and Bio.';return}
-  const res=collectLinks(cBuilder);if(res.error){err.textContent=res.error;return}
-  const id=handle.toLowerCase().replace(/[^a-z0-9-_]+/g,'-')||('c-'+Date.now());
-  state.profiles.push({id,name,handle,verified:fVer.checked,likes:0,bio,cover:fCover.value.trim(),avatar:fAvatar.value.trim(),post:{type:ft.value,image:ft.value==='text'?'':fImg.value.trim(),caption:fCap.value.trim()},links:res.links});
-  state.likeCounts[id]=0;wr(KEYS.profiles,state.profiles);wr(KEYS.likeCounts,state.likeCounts);
-  modal.classList.remove('open');state.activeProfileId=id;location.hash='profile='+encodeURIComponent(id);toast('Profile published!');render();
-});
+  <script>
+    (function () {
+      'use strict';
 
-const elModal=document.getElementById('editLinksModal'),elBuilder=document.getElementById('elLinkBuilder');
-function openEditLinks(id){
-  const p=state.profiles.find(x=>x.id===id);if(!p)return;
-  state.editingProfileId=id;document.getElementById('elErr').textContent='';
-  document.getElementById('elTitle').textContent=t('edit_links')+' — '+p.name;
-  elBuilder.innerHTML='';
-  const sorted=sortLinks(p.links);
-  if(sorted.length){sorted.forEach((l,i)=>addLinkRow(elBuilder,{platform:l.platform,label:l.label,url:l.url,priority:l.priority||i+1}))}
-  else{addLinkRow(elBuilder,{priority:1})}
-  elModal.classList.add('open');
-}
-document.getElementById('elAddLinkBtn').addEventListener('click',()=>addLinkRow(elBuilder,null));
-['closeElModal','cancelElModal'].forEach(id=>document.getElementById(id).addEventListener('click',()=>elModal.classList.remove('open')));
-document.getElementById('elForm').addEventListener('submit',e=>{
-  e.preventDefault();const err=document.getElementById('elErr');err.textContent='';
-  const p=state.profiles.find(x=>x.id===state.editingProfileId);if(!p)return;
-  const res=collectLinks(elBuilder);if(res.error){err.textContent=res.error;return}
-  p.links=res.links;wr(KEYS.profiles,state.profiles);
-  elModal.classList.remove('open');toast(t('links_updated'));render();
-});
+      const BRAND_LOGO_URI = 'data:image/webp;base64,UklGRogZAABXRUJQVlA4IHwZAACwagCdASrgAVgAPj0ci0QiIaEUGb3oIAPEpu9nN1VvwBLBHRtYAFz2nMvn5n8Vfak5P7PfIHfn2id+e2b0HPKPz7/E/2L9wv73///rN/pv6l+RHzI/vX7b+4R+l/+P/un7sf3Tug+YD+kf1j/pf2/3T/+T/tPZr+yP6c/6T5AP5l/WvWt/5Xsx/tJ7Bf87/wn/49bT/yf5/4Q/2k/bj4Hv5//ef+v+f/cAdS/1o/sv4W+DP9m/sP7E/ud7G+TbyT7Rc1KJ38j+tf3T+tfs/+bHy7/l/yA9FfVf+LvwBfkX8s/vn5HflTyUOp+YL7H/Tf8b/gP7T/lP8B+33tL/2/oT9jf9h+QH0A/x3+Zf4P+1fuh/if//0j32//O+wD/KP7D/w/7h+6n+o+mX+d/6H+b/MD3H/mv98/5H+g/zX/c/vf2E/yT+mf5j+1/vD/if///6vvI9n/7d+yz+yv/2O/bpBZSoST8hYQQDduPmxwlSWFb6oBSs0N6zFiK/6ymaxMQul180N/kwPCY2BV/aNDMEw35mgIF4sff7OAxIHgrj/MlEGnbbps/14lXKDEdP26RcQN39UAUP7MHvHNt7yNdJrIAJpiYrrn8ucTRyugDz6cXViZobSumEbdpakt/l/tM6EYcXAtkvwXEsqndRNShDoeDjZmFZDJlo3bMdO/9bo1Z3Ly23Vwz/+xWi3yweE6+YmX7uINWB6uvorChZ944WYGb4FIEK9Q62Ri1P0iXFitOy9WvKiCq6+wpFqOd09mVl/yzBVvsUnuIeTpxSI4ocpJSaWo+dfkYe8YyK12Av/X3s4BjKMtY2qtvDzeZXIr7/Zt2lznaRDtfNmzyIYsE78gW3I+Kbjxg0XPaQLrIld16LUUtgxan7BnDqRrTKSqF7/zj5Q9JLrMVMxwd7/KIVVlk2Nmck+9+OewpQxiVnhhrV7Ao+BIm9A5FQtP/Q1H+NRXAi0vq/yqiA7ISXGz1TnUZu+NQ3nhfz6ZbLhSyGUjDZ49Co87rlCOxY6BWnzq2KQhPJYYlgZp01TVN9auyi+CAdmxaL8r3hEFgW99NcDNo32wY2+hvDVa9lglcuSMjbxm3IDcDwOhq2oqL85nEmXkDInZjpMoJqPrpPHoVH10sg2ePQqPrpPHoVH1yQAP7+iR0ozaE95puIFL7fkYCwBfZVqrVP6SrS1OHwJ/bUr+vWx1rKvYGqtQ2jWTvWugqwPFLn/6hKiWD0Kfd81226j3MHyWs4VbW2VQvswbxNYsvUX/F6OgF9rOp09mt17clEPO5sAEUYUhCLXU/TgrrgP4I+XCvQrCZzxW2ks6KliPXIdn61io0bcxFXC8VDgl28JlvpsW8vCA/wsinpr/fMLd1hOTttyaB8FmzJofl8vdwCmsxohO9/NhtlfuIsZ82nbTwJyMc8T3jYKt3fbfBGHmvQGuUCkIUIeCG64K+qEWbh7JUwCee/MByJPJGlV6LnAleWaQClnW+n2CWtXa9gWv/8X1LbFus/nscVEPEyhXw2ITvL3tDVGQ+S1MsjwsDFOfe22NJ2nzers3vm+SCW1UWgExWvvHtfMuRQCDOKz8fOhVAzQg69l52uVGsnXu8KQshbC4kLnbTRELh1KXFMXePrWWbOPbkO8eVhVLM1iRKE49ZvoUoeA2e0sxfhRocX96nSEBiM+U7m2wA+cNyu8/dqzHjrpcUt8iTkVJ4/l+xoPcV57TAbcYCEW8qfQj1wpCav/nipChdH0EaTw9/c65b7r6SW5SprLBwA4x1Vk5LItFSF2Of9Ab5kXVAruh+1ekM90jSR8lTSYkkg6ex9+8vpl3nXjprH4YnhPCGt7noE/rUsJrOZ6RiCCPIFllDjjzld42bMqlWA+Pboje+O5zBu2vZ17ufKBvbmpQJAimJwmyvGsDJaOzCUnerg/x5MxD9vTkk18smz4VItnxdr/rpsQTjp1q2+MMRy1CI2UywEbg9yKs4nPX9kK+aAID8bf0OGZ4x7HDjDe2nBff4/X30VkLF4ZFL6dUqILwj+PzEVXucHsdVBz6mcLrAE7rt3XIy/XX+xA4+5R4e1nxzZuGpCi8bko+g8384PrBoxJyv7XNsvn7nGB/c2gYf5HAKUw3K/DCmYqz48+5zai7pn0J+O80TCl+qCPBARZ8RbWwiMi7RaAk091wPSjSsub6S82gEAcLAfC6eaJxAOKl1v1JqeMNTbp35i2J80TCBA+oBNKQdpm+EhdAywupoT143htqcrZtFaQdFxjvuOuhcDw2ovz7P4SJf4t8Lg29FiOinXpm1FxK/lY/8bvsxxaQXA/9KIbfnmfW+G+qHniym/POOzd6c3jChL/bqDOwqALrenTTGt0oQg8W6pj/fJgiekioLgsbXYpqcN5ovyD1iID+jUOqOugDKOXPZwiQBVDwjnkcBfljUDnh8oF4m3NvBmboF5ST6xQpplCDlqkNlVLwoXCq5KpDEpOeXOtxiUQnAfPtU9v+8mHfsVcxQsMpY6CA4UfnizAlwxX1C0/FbsBNh9Off/Hd2LAe9Va/evNVmzXNTpRlfFs4YAH1sxoUVED9JUTXzualvo4KtU96BHoRvAO0lDHsyHnxK5Z/7CA6YWr2EkeIXqnnEmJonkuGtrZAPam01ouAb6ldp//oFNzBwD+4czEtEaP/pr5Aos5yiv8wuMknc7Ma6bQbcHfohHjIsfOqqpmkMZ9KdF/gv1jIIMtsaSIgMkTS7q+kb53GZbK3jXOwbJxWjVX5cey8dXqqHL5IX4b3WaGUDONYRu1vghKyNYYPcw5FG13rLsml0Ns+ceRvu2b2RGIm1/Dt9VEhXQQ8XFdLVAuce/A5tqm70A7WqbiBZOxCxx8X/B5W8do0uf7pQ4hnV/aWs65d/G7FTJJVSQDw2XT5DVoWuxOYVg9+qYeg4sbrOVuD8dMpX62mw1JN1fDw63xA9aOhU2GThcV0rrC8nNx8fpOmkIG9lsocHGdMvPHsvnxQnGhpnUfv+lorAF3olWNL8evh9wmwHUpITxiUmhfAjpapZnSJfT1YyO/G2DmKrPS9A4yWbv00bmHjKWyouT73g4st4TOAXxWXdh09Xhxw902nxeKHo56jHLr5JBXntTU8Y+owSAv4B44Khg6s6VlyACVcY6PyyI/eJo081ahYXgc4CJA330IhzGTyAbqmQawPBBwADN+GE2SXhMc6LaqRPQ8KatfeejXT02Dt9/K2DCYr8R1uZE9E3NnvmEScWSRoVW0kNUhYJY5m6ISXVlm5TYBnARJS7Ouc8zUz1+Q1yNGOpTrY2zSkMJs1CU63l/m5/bPF/btYzMcwOH6eSbhT/bmeJAJ6ZP69uGnzXVfFMX9CAb6uC4NSnw2/8oOK3HIzcsgdxk10+Vac9qw1FmOwpDsDA5uh4jhiFGhmvibht76pQ7cwhNVh9C1Cewh9W/QN4gxg6FJkOnI7Yt/lcb9LL89gaywVvvwsGgVrTHhCEgoPIwG+3F54j/BeAaOtxPKP9PlmnhYn+6ZwrzoLM69yxXGqs0kYWtJnF10BbzBQgb/Ul5NsjoKz/8kOANIlu6p9eGVoMU4QsaN8t209TCzoTI04h3fhR+BqCYaCpBgwFw+QLerrUWoBnwFfpM7NLMf+gIwh5P9ZBLdl7lZjOg+NH74YXsOh/MUune14yCPtkxkfIR9NGnS/R6sTMPS6XIN5sJX/q5fA+E0f8+yQD4dnSPsjGHWDTLygLe/eXVIZ02+vSS+cjbrseVyajNWsk16lEl9+BwC3sSUWGWD3/Jw9e7c63ezxEthICZo2DD1odNjg60v+1GXsEbMw55i0GmJP2/ifb+7TUfB5AK/odISg0VziBy8igXbO8utbNrId5kcfoCWLqrLf1KrDC4KdJGtHaoDZjqKlBOrM9rUyH/RLFPPVPK+1n+6CU2RQEtgwN3fcL8of0+eVYDvbRjKqnSdgzhC63HAIgQjntKdKT5qO/bRjnF4zWQ6f2WexhWToB9HT+3lQG4OX4DCVLhUDJF1DhJdXsYnFUUZG9LVzDkSp2qrMpjk9jl9BrHbZIdkDvOs9fngNWFmTBzzSXqmyHplDVjN/ZoPBwgRf8G/hf+3vRBw/lMZgBaaM6gJEDl09PCjA+cQ0QT4NpThbet+iq0KfIW3w/+V48ETa1Ov4A/L8Zr8Wt7xDkHOR74ijZOxbOjXd+QdZjy6SqiStwrR5hpCY/GfgAFkdm7wOcZ/NrTuTQPW5qxmCJzKTBswog+iT3uOIcJVu+BaZjAYtUBvAm9E0TUSLRSoanwh91UoMGi/VPsU2JXhdZzY1Zdiu2iK43g7ODD+4m55VwWJoNREh7Wq/1yscCVO1vUlEMopuykFeWjPBJE6Vo+6Pld/JhiW56n3Nh8xKWN6frgQIT+18v9UVd+lZpgza4zkFAYd2FWO3M/KHEUCbILsbbw1aldEc8q7Tf/YhEBx0MppBBFX7VnKX5V/Z0vooP8b68CGGBQuD8Zdy1hVNWWrmbSo9JoXPal34+bNWjctJgym8rW/PZXLzoZlIYjbNGxn7fvYbb/XeFM4Q6J91+O5zhUXlVMp4ZLsrFbnyaf5uNNTHhLJNdpQynQZpLn/KeHX1++DByuSQJEIqo8V5QqTgbd5PYwjWnG9R9Ad2No7p+DJnhiO+P7Ziu3kfromeECpWRAiWG3rd2kSLo3S1euqh8s1vzX3Oo/uI4FeXKSKtLNZUn+BX/l7ldM5FvYckGaJEXS1kbIUM6g7JcECBGyFv3nqAVhlqg5ckiIQlUITlBLuuZ5tlFTFBTfKGedmriDjpEkRMclsrbSnGXM7p+5+OBiuuj9x6NyZIujF6It19aBzYsT9g2qOjHPOMCiUc88rf3rYJ/CdF1JisYVSZ4Pv6+I63ppECordN9/2XIYuysaJ0ZLd2iuHPihB2dp3MkfdjCpq29KRbDFszLVLhnvmUze9U1BGKqGb6ty5qrBy/UyR2zOx59TrQG7bYNWrovlc1wCVil4+eMdDdgLVE2CrhOgaKsrWnbnzMgHQMRNn7ThVGyn1KhOl/PYI4Qly6CW1+9GUGZw1w9H/UG60QSrb87Znak1xzVG7Vicx6mWnMxUR4LiMlZ33/TJDVE6HTRr5waPtSHM+ITnzHhHtOwkb/1Y0vFen/I/1Bjvk2jju/Ly83ukbhVLi/4/OeR0lzV9fkCG6IDvqp+/nf4wvn/J1hHW1EH9yhdI5NXBk9hyZrVwM6DaERYrb9gDEi/478Rg2/wzMLt/NzBnmwZZvrLNqZtmrYpavmOXQrEtXt/o0n0B08gHhTNIkg1cIJMHw3nhCrgjBnDAP+H8igmb7u98yZkWKZIFypDsfe9mDyWUHYU0UGS8mBC7PZnThMQxJUk90oy9vE7azVVXyI4MCgPdkEelICV03+yL9NL2nzvXhhHx+5u22VUKze8rmABpb9YzgJv9A77NSlNtIgay8nNmiViOE5R/l2pTr4L28uGpPV5gHewErVLl7QJg6Vn/zS2AlffUfraehHSD5/FYcpuiVS40riET1smRRW0AgUo/r1HVht7bzCqSMb7gM5vXf5SzoI84X7Uw63sGkYH1YL6v15m15bjcPHS31GbvFL0Kzn2364JiEOu0744CZjUu9vjI7baOjh0P2PnMYaAoUfBA0eFk9eJGhew9264XE2l9aC5Vwvf+EG5SJBDpV/O9U0un0F4MF7UUn9ArKMqMMCa0cN/LnIzs5WfNvo1fW5B5poXfXdPj4D2Ky/DQe69UGyaxZiAwEDqM9XFlfTrRdChRm1XpB631c2EPBf2Mu+EBk7TymP0dysNYtDY90QNjrWtr0KfWvZnNYV/RQATprBKJtLHtMRVoADYfDAI85fgqflI6CrYRuZ9JOwZZ176l0c/HsjlfE3lTLve0mUGYZzblsJKf/w6Y43YJK5NOkVGR54U5wQs59x0IsoADI/9Y6288Pz0faQ/PzrsoihboJeWVL4062Djta5NIlrBl1UBmoGwvNLY65b/xbBT9BTQWMdZ4ty0IwqfjS2w8UWgBt7lRpUmz5pLr+aiM9ZvIVmofGmLKv6N4AfBaRjE0GyacvNvAnE4ui8Eo4MGf9eHI6jjB+wbtzBYkLfsHQ2DMLU8yfUkN64yk8BW0IqEmm1VCPyDIlD0jfcyN7UbC+x+SpYbN3Mft8dn4dBgly4zlyaOuyVs3H1otfUedamDwB3xyuMZOqAuqGeEEOApxt+CXb3x5su8SDITCetizfDrclg340cOkbzLI0b6u7MWRV7yWZLxe7jFlv6Rp9UHEEJz5bcf5eLuQQHAQjOxSjUQh68FezpBwU+ipyS8r0BDIeLo+rznJQ7xs+FiXegWIc6UQPF8T0EC4KUUkRdC9lLq/1dSwYVp8iLwm2F7zZCjdkYaKiK+o1RLngf/jQtilmt6JAxRbhpUmFCOxYJ7VfVeo7Nf+kYf/UCC4MUHhdDBF1MaEJFlgfW8JNj0SvY56SnxPcyrpsOM5k+Skt/OACuqAhyffSjRLekOh1HrlLrTxC64t2Pbmb4T0VXBudCWLyM3hyc4EgvS08kV+B3mB3C7DnrsEe/56/bKk1THDdXeE3n2Bggka0+OzAYedB0zozvhPdFV6NBFJ1nATyU+0gTFuFvV4psN+GP/roeG/VQ/7G1cLfCXHrC3pvMjkkkVDUfONe5N3OGppP94zlXUC0vIiXgX4LWXVMU7XX+Xm0x5Gwie/Z0ckTM8/TKolzIcn5hQIiCr4T6IeuJNhH/fyKjF39F3O/z8KwTLnvhaIjV0LEXc5ogPgINmFuH8bnIpVTF5l+IaXJtVG5b5jPl30X7oc4wJrVD+h2RpkNAxw0M1IGNf1kZAp7K5V6J6bTNq/VL0K4wAhBNpse/9WJfl/RjRVf2hgox4ObWmy03ZG6LcU1V+gF6GVBR3uUMl0mbvDBOtaWRjcJcoD8pb1+6Hru1zXWhWcTfaOtjwbCQ30GtwBNgt5uC0gQ7psjIGoYBUfvBllexY7XVfIlEH/TX5av//oE67fGFx67HmU9yHI+GU2Wr0/vWxK28JfmpL8KGPiknR/7KUdzuNbF19vD++cRy5SNh9YS0iEDZK+WhwbykQSW8NHX5UM8NUhOjNp0pCMUkdPMbGljCBuRARec4NCvbNKcIh5K8m9iYnYGghZ4CndlJQWKiyCpQd4KEMTOYEiVB74gTv/3VgMzXpxbGek1ZyOyHGvIS8C3VY4IuhiONgvaKlV3kT45tVE4OQTunqII3tAaJmGc+aIi6EcnZL83YRj5LLeE0kiw63Meszmow4AAEcnEz7rdUOVgNdk2DRXoGpISu37HF5upSQT9/fglPgb5nQvM3yG8Sdsva4gYNibRxbuEUph3vNZAYB0ntjlimd3zT3w+Gt7TFxfd0nldZEAzu7HVH2vCYHQW+7Rse0vJ/gQHu8Gz0lvDcz+bhoJm/oRg+ijQwIAK5AhF/3rlD01NyD0ycMfD7e3fq8q0Nu8MRGRzjZHh3y9Wg6XCljzpq/HetUyWupkBr/4SA/wPtXFILSB21PTD2M1BuBrxxIEVHMiw2nScOGYeK/bzpxfmRlVhDMO1GJwH2Lf+2OjXzs9d4y/lzwaltq5Xn6LEWXObqbDEy1ElCPzfVXDKzSiw9wq5eAHi5FyajjqCcZFNe/B4yxHyqb74GytvYwxU1DpP0+dLpNkD0xYSMlsiHRoaEybDOPH0np2MwWQCDkxLsbGXQQfvmGV2s9cyYK4jNeRzMcBLx+ldFGm6aIiD/qHR9QPc4Mt0s96MZp33aS5nmWdHzxkJutAMrxOOmXJIc83YzsJNBEx03P/OPNQLOf78R3e3/6qz/XRHMafk6Pi8qo+7CyaqwArrQUZ/yFtyeQUgir9IflmI2emQHL2081d8MwQHTrBD2NmPgHxR7VHUuVDDOvgNxHNW8cFvaBtHPnoOrILhrVQLsGFO7H3RiR8XcqerVFe8rE0otVrxOVK7bpuqYPIX7JEq5Xv+lQ34ioNdB+Lj0nCyEWQWd3sXb+42gv6mM0wvKB0m+/EqA3GMcmL+xpcGUVUuraEjLPGin5ir8NpiVM9Gytpp9yvymVTtwR86Uyz5VzfzkSWGRs250LOMyf/ZmSGWpU2jSFLSmRs6jvpeV0YRhYY54i56ulgjdJQJJFXjn9UntvPFruyD/92/NZtqSIJ3tqxeL5vGkRBW5JLd3IN1Sb/lSzCAY052E60hPyiy3sshn7z6H6O66GvUW8ScFq9APOW1WwlCRpZK8hfn/Vh7tU8BRNY7KaXSzIsQeAA44NMp0cplVW2l2vNtRP7XFztTVBaH4V6OCTPAaNJsZled2xuaL486mno9y5wLENcoKvlGKICwQALuvOwiWdKqwtMq/f2vW9yyw3x9hGuUNxacY8Qix+nnLnbJ3QAYHYCiaO5z8Mfx3Y3DQXhwbu7hHhkp8ASkmbDf7FLlGxIONwF19Zm2HtSKJL9TAItsJyWWso+KlysMhTbgGv3T8t4hcr+XAOCV5faCCNDQXiTXE3a2UN2UB+u7dW2JrbgxWn51PfXj/IoeG7OGurS+VVXx/QPJxkezmntYwh51DYOboCnZKxAOB3GB7Y+vaMK12LgD4LmhB7Vnwb32Fjuy2V1A3zhui86mfsdBe91QhiXaZIF5h3M3L2dc4u3pRaQwBf9hNF/6ln0Ys+/NgpCwlmnFc6bvysiGKuoWG5WgAAAAAAAAAAAAAAAAA==';
 
-addEventListener('hashchange',()=>{state.activeProfileId=getHashProfileId();render()});
-render();
-})();
-</script>
+      const STORAGE_KEYS = {
+        profiles: 'fmm_profiles_v2',
+        saved: 'fmm_saved_v1',
+        liked: 'fmm_liked_v1',
+        likeCounts: 'fmm_like_counts_v1',
+        lang: 'fmm_lang_v1'
+      };
+
+      /* 17 default visible platforms (+ All = 18 chips) */
+      const GENERAL_PLATFORMS = [
+        { id: 'instagram', name: 'Instagram', domains: ['instagram.com'], bg: '#E1306C', abbr: 'IG' },
+        { id: 'tiktok', name: 'TikTok', domains: ['tiktok.com'], bg: '#111827', abbr: 'TT' },
+        { id: 'x', name: 'X (Twitter)', domains: ['x.com', 'twitter.com'], bg: '#0F172A', abbr: 'X' },
+        { id: 'youtube', name: 'YouTube', domains: ['youtube.com', 'youtu.be'], bg: '#FF0000', abbr: 'YT' },
+        { id: 'threads', name: 'Threads', domains: ['threads.net'], bg: '#111827', abbr: '@' },
+        { id: 'facebook', name: 'Facebook', domains: ['facebook.com', 'fb.com'], bg: '#1877F2', abbr: 'f' },
+        { id: 'telegram', name: 'Telegram', domains: ['t.me', 'telegram.me'], bg: '#229ED9', abbr: 'TG' },
+        { id: 'whatsapp', name: 'WhatsApp Group', domains: ['chat.whatsapp.com', 'wa.me', 'whatsapp.com'], bg: '#25D366', abbr: 'WA' },
+        { id: 'soundcloud', name: 'SoundCloud', domains: ['soundcloud.com'], bg: '#FF5500', abbr: 'SC' },
+        { id: 'twitch', name: 'Twitch', domains: ['twitch.tv'], bg: '#9146FF', abbr: 'TW' },
+        { id: 'onlyfans', name: 'OnlyFans', domains: ['onlyfans.com'], bg: '#00AFF0', abbr: 'OF' },
+        { id: 'fansly', name: 'Fansly', domains: ['fansly.com'], bg: '#0F9BF5', abbr: 'FY' },
+        { id: 'patreon', name: 'Patreon', domains: ['patreon.com'], bg: '#FF424D', abbr: 'P' },
+        { id: 'manyvids', name: 'ManyVids', domains: ['manyvids.com'], bg: '#D946EF', abbr: 'MV' },
+        { id: 'loyalfans', name: 'LoyalFans', domains: ['loyalfans.com'], bg: '#0284C7', abbr: 'LF' },
+        { id: 'discord', name: 'Discord', domains: ['discord.gg', 'discord.com'], bg: '#5865F2', abbr: 'DC' },
+        { id: 'web', name: 'Web', domains: [], bg: '#475569', abbr: 'W' }
+      ];
+
+      /* Hidden internal catalog (auto-detection & clickable suggestions only) */
+      const EXTRA_CATALOG = [
+        { id: 'pornhub', name: 'Pornhub', domains: ['pornhub.com'], bg: '#F59E0B', abbr: 'PH' },
+        { id: 'xvideos', name: 'XVideos', domains: ['xvideos.com'], bg: '#DC2626', abbr: 'XV' },
+        { id: 'xhamster', name: 'xHamster', domains: ['xhamster.com'], bg: '#EA580C', abbr: 'xH' },
+        { id: 'xnxx', name: 'XNXX', domains: ['xnxx.com'], bg: '#1D4ED8', abbr: 'XN' },
+        { id: 'youporn', name: 'YouPorn', domains: ['youporn.com'], bg: '#DB2777', abbr: 'YP' },
+        { id: 'linktree', name: 'Linktree', domains: ['linktr.ee'], bg: '#43E660', abbr: 'LT' },
+        { id: 'kick', name: 'Kick', domains: ['kick.com'], bg: '#16A34A', abbr: 'K' }
+      ];
+
+      const ALL_CATALOG = GENERAL_PLATFORMS.concat(EXTRA_CATALOG);
+      const POST_TYPES = ['all', 'image_text', 'image', 'text'];
+      const SUPPORTED_LANGS = ['en', 'es', 'pt', 'fr'];
+
+      const I18N = {
+        en: {
+          nav_feed: 'Feed', nav_saved: 'Saved', create_profile: 'Create Profile', mobile_new: 'New',
+          search_placeholder: 'Search name, @handle, bio, caption, platform...',
+          sort_featured: 'Featured', sort_most_liked: 'Most Liked', sort_newest: 'Newest',
+          filter_platform: 'Platform', filter_post_type: 'Post', all: 'All',
+          type_image_text: 'Image + Text', type_image: 'Image', type_text: 'Text',
+          profile: 'Profile', back_to_feed: '← Back to Feed',
+          pinned_post: 'PINNED POST (1/1)', where_to_find: 'WHERE TO FIND ME',
+          edit_links: 'Edit Links', reorder_links: 'Reorder / Edit Links',
+          like: 'Like', save: 'Save', saved: 'Saved', share: 'Share', copy: 'Copy',
+          copied: 'Copied!', link_copied: 'Profile link copied!',
+          directory_stats: 'DIRECTORY STATS', stat_creators: 'Creators', stat_likes: 'Total Likes',
+          stat_saved: 'Saved', stat_public: 'Public',
+          public_dir: 'PUBLIC DIRECTORY',
+          lbl_name: 'Name', lbl_handle: 'Handle (without @)', lbl_bio: 'Bio',
+          lbl_avatar: 'Avatar URL (optional)', lbl_caption: 'Pinned post caption',
+          lbl_links: 'Links (URL-first · Priority 1 = top)',
+          next_link: 'Next link', priority: 'Prio', url_or_platform: 'Paste URL or type platform...',
+          add_link: 'Add link', save_profile: 'Save Profile', save_links: 'Save Links',
+          empty_results: 'No creators match your current filters.'
+        },
+        es: {
+          nav_feed: 'Feed', nav_saved: 'Guardados', create_profile: 'Crear Perfil', mobile_new: 'Nuevo',
+          search_placeholder: 'Buscar nombre, @usuario, bio, texto, plataforma...',
+          sort_featured: 'Destacados', sort_most_liked: 'Más Likes', sort_newest: 'Recientes',
+          filter_platform: 'Plataforma', filter_post_type: 'Post', all: 'Todos',
+          type_image_text: 'Imagen + Texto', type_image: 'Imagen', type_text: 'Texto',
+          profile: 'Perfil', back_to_feed: '← Volver al Feed',
+          pinned_post: 'PUBLICACIÓN FIJADA (1/1)', where_to_find: 'DÓNDE ENCONTRARME',
+          edit_links: 'Ordenar links', reorder_links: 'Ordenar / Editar Links',
+          like: 'Me gusta', save: 'Guardar', saved: 'Guardado', share: 'Compartir', copy: 'Copiar',
+          copied: '¡Copiado!', link_copied: '¡Enlace del perfil copiado!',
+          directory_stats: 'ESTADÍSTICAS', stat_creators: 'Creadores', stat_likes: 'Likes Totales',
+          stat_saved: 'Guardados', stat_public: 'Públicos',
+          public_dir: 'DIRECTORIO PÚBLICO',
+          lbl_name: 'Nombre', lbl_handle: 'Usuario (sin @)', lbl_bio: 'Biografía',
+          lbl_avatar: 'URL de avatar (opcional)', lbl_caption: 'Texto fijado',
+          lbl_links: 'Enlaces (pega URL primero · Prioridad 1 = arriba)',
+          next_link: 'Siguiente link', priority: 'Prio', url_or_platform: 'Pega URL o escribe plataforma...',
+          add_link: 'Añadir link', save_profile: 'Guardar Perfil', save_links: 'Guardar Links',
+          empty_results: 'Ningún perfil coincide con los filtros actuales.'
+        },
+        pt: {
+          nav_feed: 'Feed', nav_saved: 'Salvos', create_profile: 'Criar Perfil', mobile_new: 'Novo',
+          search_placeholder: 'Buscar nome, @usuario, bio, plataforma...',
+          sort_featured: 'Destaques', sort_most_liked: 'Mais Curtidos', sort_newest: 'Recentes',
+          filter_platform: 'Plataforma', filter_post_type: 'Post', all: 'Todos',
+          type_image_text: 'Imagem + Texto', type_image: 'Imagem', type_text: 'Texto',
+          profile: 'Perfil', back_to_feed: '← Voltar ao Feed',
+          pinned_post: 'POST FIXADO (1/1)', where_to_find: 'ONDE ME ENCONTRAR',
+          edit_links: 'Editar Links', reorder_links: 'Reordenar / Editar Links',
+          like: 'Curtir', save: 'Salvar', saved: 'Salvo', share: 'Compartilhar', copy: 'Copiar',
+          copied: 'Copiado!', link_copied: 'Link do perfil copiado!',
+          directory_stats: 'ESTATÍSTICAS', stat_creators: 'Criadores', stat_likes: 'Curtidas',
+          stat_saved: 'Salvos', stat_public: 'Públicos',
+          public_dir: 'DIRETÓRIO PÚBLICO',
+          lbl_name: 'Nome', lbl_handle: 'Usuário (sem @)', lbl_bio: 'Bio',
+          lbl_avatar: 'URL do avatar (opcional)', lbl_caption: 'Legenda fixada',
+          lbl_links: 'Links (cole a URL · Prioridade 1 = topo)',
+          next_link: 'Próximo link', priority: 'Prio', url_or_platform: 'Cole a URL ou digite a plataforma...',
+          add_link: 'Adicionar link', save_profile: 'Salvar Perfil', save_links: 'Salvar Links',
+          empty_results: 'Nenhum perfil encontrado.'
+        },
+        fr: {
+          nav_feed: 'Fil', nav_saved: 'Enregistrés', create_profile: 'Créer un Profil', mobile_new: 'Nouveau',
+          search_placeholder: 'Rechercher nom, @pseudo, bio, plateforme...',
+          sort_featured: 'À la une', sort_most_liked: 'Plus aimés', sort_newest: 'Récents',
+          filter_platform: 'Plateforme', filter_post_type: 'Post', all: 'Tous',
+          type_image_text: 'Image + Texte', type_image: 'Image', type_text: 'Texte',
+          profile: 'Profil', back_to_feed: '← Retour au Fil',
+          pinned_post: 'POST ÉPINGLÉ (1/1)', where_to_find: 'OÙ ME TROUVER',
+          edit_links: 'Modifier liens', reorder_links: 'Réordonner / Modifier',
+          like: 'J\'aime', save: 'Enregistrer', saved: 'Enregistré', share: 'Partager', copy: 'Copier',
+          copied: 'Copié !', link_copied: 'Lien du profil copié !',
+          directory_stats: 'STATISTIQUES', stat_creators: 'Créateurs', stat_likes: 'J\'aime totaux',
+          stat_saved: 'Enregistrés', stat_public: 'Publics',
+          public_dir: 'ANNUAIRE PUBLIC',
+          lbl_name: 'Nom', lbl_handle: 'Pseudo (sans @)', lbl_bio: 'Bio',
+          lbl_avatar: 'URL de l\'avatar (optionnel)', lbl_caption: 'Légende épinglée',
+          lbl_links: 'Liens (collez l\'URL · Priorité 1 = haut)',
+          next_link: 'Lien suivant', priority: 'Prio', url_or_platform: 'Collez l\'URL ou tapez la plateforme...',
+          add_link: 'Ajouter un lien', save_profile: 'Enregistrer', save_links: 'Enregistrer liens',
+          empty_results: 'Aucun profil ne correspond.'
+        }
+      };
+
+      const SEED_PROFILES = [
+        {
+          id: 'kim-kardashian',
+          name: 'Kim Kardashian',
+          handle: 'kimkardashian',
+          bio: 'Entrepreneur, media personality, and founder of SKIMS.',
+          verified: false,
+          isPublicDirectory: true,
+          avatar: 'https://upload.wikimedia.org/wikipedia/commons/8/8e/Kim_Kardashian_in_Marchesa.jpg',
+          cover: '',
+          likes: 0,
+          createdAt: 10,
+          pinnedPost: { type: 'text', caption: 'Official public links directory entry.', image: '' },
+          links: [
+            { platform: 'Web', label: 'SKIMS', url: 'https://skims.com/', priority: 1 },
+            { platform: 'Instagram', url: 'https://www.instagram.com/kimkardashian/', priority: 2 },
+            { platform: 'X (Twitter)', url: 'https://x.com/KimKardashian', priority: 3 },
+            { platform: 'YouTube', url: 'https://www.youtube.com/@KimKardashian', priority: 4 },
+            { platform: 'TikTok', url: 'https://www.tiktok.com/@kimkardashian', priority: 5 }
+          ]
+        },
+        {
+          id: 'ye',
+          name: 'Ye',
+          handle: 'ye',
+          bio: 'Musician, producer, and designer.',
+          verified: false,
+          isPublicDirectory: true,
+          avatar: '',
+          cover: '',
+          likes: 0,
+          createdAt: 9,
+          pinnedPost: { type: 'text', caption: 'Official public links directory entry.', image: '' },
+          links: [
+            { platform: 'Instagram', url: 'https://www.instagram.com/ye/', priority: 1 },
+            { platform: 'X (Twitter)', url: 'https://x.com/kanyewest', priority: 2 },
+            { platform: 'YouTube', url: 'https://www.youtube.com/@kanyewest', priority: 3 }
+          ]
+        },
+        {
+          id: 'ibai-llanos',
+          name: 'Ibai Llanos',
+          handle: 'ibaillanos',
+          bio: 'Spanish streamer, content creator, and event host.',
+          verified: false,
+          isPublicDirectory: true,
+          avatar: 'https://upload.wikimedia.org/wikipedia/commons/a/af/Ibai-Llanos.jpg',
+          cover: '',
+          likes: 0,
+          createdAt: 8,
+          pinnedPost: { type: 'text', caption: 'Official public links directory entry.', image: '' },
+          links: [
+            { platform: 'Twitch', url: 'https://www.twitch.tv/ibai/', priority: 1 },
+            { platform: 'YouTube', url: 'https://www.youtube.com/@IbaiLlanos', priority: 2 },
+            { platform: 'Instagram', url: 'https://www.instagram.com/ibaillanos/', priority: 3 },
+            { platform: 'TikTok', url: 'https://www.tiktok.com/@ibaillanos/', priority: 4 },
+            { platform: 'Discord', url: 'https://discord.gg/ibai', priority: 5 },
+            { platform: 'X (Twitter)', url: 'https://x.com/IbaiLlanos', priority: 6 }
+          ]
+        },
+        {
+          id: 'kai-cenat',
+          name: 'Kai Cenat',
+          handle: 'kaicenat',
+          bio: 'Streamer and digital content creator.',
+          verified: false,
+          isPublicDirectory: true,
+          avatar: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Kai_Cenat.png/500px-Kai_Cenat.png',
+          cover: '',
+          likes: 0,
+          createdAt: 7,
+          pinnedPost: { type: 'text', caption: 'Official public links directory entry.', image: '' },
+          links: [
+            { platform: 'Web', label: 'kaicenat.com', url: 'https://www.kaicenat.com/', priority: 1 },
+            { platform: 'Twitch', url: 'https://www.twitch.tv/kaicenat', priority: 2 },
+            { platform: 'YouTube', url: 'https://www.youtube.com/@KaiCenat', priority: 3 },
+            { platform: 'Instagram', url: 'https://www.instagram.com/kaicenat/', priority: 4 },
+            { platform: 'TikTok', url: 'https://www.tiktok.com/@kaicenat', priority: 5 }
+          ]
+        },
+        {
+          id: 'kylie-jenner',
+          name: 'Kylie Jenner',
+          handle: 'kyliejenner',
+          bio: 'Entrepreneur, media personality, and founder of Kylie Cosmetics.',
+          verified: false,
+          isPublicDirectory: true,
+          avatar: '',
+          cover: '',
+          likes: 0,
+          createdAt: 6,
+          pinnedPost: { type: 'text', caption: 'Official public links directory entry.', image: '' },
+          links: [
+            { platform: 'Instagram', url: 'https://www.instagram.com/kyliejenner/', priority: 1 },
+            { platform: 'TikTok', url: 'https://www.tiktok.com/@kyliejenner', priority: 2 },
+            { platform: 'YouTube', url: 'https://www.youtube.com/@kyliejenner', priority: 3 },
+            { platform: 'X (Twitter)', url: 'https://x.com/KylieJenner', priority: 4 }
+          ]
+        },
+        {
+          id: 'kendall-jenner',
+          name: 'Kendall Jenner',
+          handle: 'kendalljenner',
+          bio: 'Model and entrepreneur.',
+          verified: false,
+          isPublicDirectory: true,
+          avatar: 'https://upload.wikimedia.org/wikipedia/commons/3/34/Kendall_Jenner_Cannes_2014_%28cropped%29.jpg',
+          cover: '',
+          likes: 0,
+          createdAt: 5,
+          pinnedPost: { type: 'text', caption: 'Official public links directory entry.', image: '' },
+          links: [
+            { platform: 'Instagram', url: 'https://www.instagram.com/kendalljenner/', priority: 1 },
+            { platform: 'TikTok', url: 'https://www.tiktok.com/@kendalljenner', priority: 2 },
+            { platform: 'X (Twitter)', url: 'https://x.com/KendallJenner', priority: 3 }
+          ]
+        },
+        {
+          id: 'rihanna',
+          name: 'Rihanna',
+          handle: 'badgalriri',
+          bio: 'Singer, actress, and founder of Fenty Beauty.',
+          verified: false,
+          isPublicDirectory: true,
+          avatar: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Rihanna_Met_Gala_2014_%28cropped%29.jpg/500px-Rihanna_Met_Gala_2014_%28cropped%29.jpg',
+          cover: '',
+          likes: 0,
+          createdAt: 4,
+          pinnedPost: { type: 'text', caption: 'Official public links directory entry.', image: '' },
+          links: [
+            { platform: 'Instagram', url: 'https://www.instagram.com/badgalriri/', priority: 1 },
+            { platform: 'X (Twitter)', url: 'https://x.com/rihanna', priority: 2 },
+            { platform: 'YouTube', url: 'https://www.youtube.com/@rihanna', priority: 3 },
+            { platform: 'TikTok', url: 'https://www.tiktok.com/@rihanna', priority: 4 }
+          ]
+        },
+        {
+          id: 'bad-bunny',
+          name: 'Bad Bunny',
+          handle: 'badbunnypr',
+          bio: 'Puerto Rican singer, rapper, and global recording artist.',
+          verified: false,
+          isPublicDirectory: true,
+          avatar: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Bad_Bunny_2019_by_Glenn_Francis_%28cropped%29.jpg/960px-Bad_Bunny_2019_by_Glenn_Francis_%28cropped%29.jpg',
+          cover: '',
+          likes: 0,
+          createdAt: 3,
+          pinnedPost: { type: 'text', caption: 'Official public links directory entry.', image: '' },
+          links: [
+            { platform: 'Instagram', url: 'https://www.instagram.com/badbunnypr/', priority: 1 },
+            { platform: 'TikTok', url: 'https://www.tiktok.com/@badbunny', priority: 2 },
+            { platform: 'YouTube', url: 'https://www.youtube.com/@badbunnypr', priority: 3 },
+            { platform: 'X (Twitter)', url: 'https://x.com/sanbenito', priority: 4 }
+          ]
+        },
+        {
+          id: 'mrbeast',
+          name: 'MrBeast',
+          handle: 'mrbeast',
+          bio: 'Content creator, entrepreneur, and philanthropist.',
+          verified: false,
+          isPublicDirectory: true,
+          avatar: '',
+          cover: '',
+          likes: 0,
+          createdAt: 2,
+          pinnedPost: { type: 'text', caption: 'Official public links directory entry.', image: '' },
+          links: [
+            { platform: 'YouTube', url: 'https://www.youtube.com/@MrBeast', priority: 1 },
+            { platform: 'Instagram', url: 'https://www.instagram.com/mrbeast/', priority: 2 },
+            { platform: 'TikTok', url: 'https://www.tiktok.com/@mrbeast', priority: 3 },
+            { platform: 'X (Twitter)', url: 'https://x.com/MrBeast', priority: 4 }
+          ]
+        },
+        {
+          id: 'cristiano-ronaldo',
+          name: 'Cristiano Ronaldo',
+          handle: 'cristiano',
+          bio: 'Professional footballer and creator.',
+          verified: false,
+          isPublicDirectory: true,
+          avatar: 'https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg',
+          cover: '',
+          likes: 0,
+          createdAt: 1,
+          pinnedPost: { type: 'text', caption: 'Official public links directory entry.', image: '' },
+          links: [
+            { platform: 'Instagram', url: 'https://www.instagram.com/cristiano/', priority: 1 },
+            { platform: 'YouTube', url: 'https://www.youtube.com/@cristiano', priority: 2 },
+            { platform: 'X (Twitter)', url: 'https://x.com/Cristiano', priority: 3 },
+            { platform: 'Facebook', url: 'https://www.facebook.com/Cristiano', priority: 4 }
+          ]
+        }
+      ];
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeExternalUrl(url) {
+        try {
+          const u = new URL(String(url || '').trim());
+          if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+        } catch (e) {}
+        return '';
+      }
+
+      function initialsOf(name) {
+        return String(name || '?').trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0] || ''; }).join('').toUpperCase() || '?';
+      }
+
+      function readJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) { return fallback; }
+      }
+
+      function writeJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      function detectInitialLang() {
+        const saved = localStorage.getItem(STORAGE_KEYS.lang);
+        if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+        const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+        return SUPPORTED_LANGS.includes(nav) ? nav : 'en';
+      }
+
+      const state = {
+        profiles: readJson(STORAGE_KEYS.profiles, null) || SEED_PROFILES.slice(),
+        saved: readJson(STORAGE_KEYS.saved, []),
+        liked: readJson(STORAGE_KEYS.liked, []),
+        likeCounts: readJson(STORAGE_KEYS.likeCounts, {}),
+        lang: detectInitialLang(),
+        tab: 'feed',
+        search: '',
+        platform: 'all',
+        postType: 'all',
+        sort: 'featured',
+        activeProfileId: null
+      };
+
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+      }
+
+      function findPlatformMeta(nameOrId) {
+        const q = String(nameOrId || '').trim().toLowerCase();
+        return ALL_CATALOG.find(function (p) { return p.id === q || p.name.toLowerCase() === q; }) || null;
+      }
+
+      function detectPlatformFromInput(raw) {
+        const s = String(raw || '').trim().toLowerCase();
+        if (!s) return null;
+        for (let i = 0; i < ALL_CATALOG.length; i++) {
+          const p = ALL_CATALOG[i];
+          if (p.domains.some(function (d) { return s.includes(d); })) return p;
+        }
+        return findPlatformMeta(s);
+      }
+
+      function miniLogoHtml(platformName) {
+        const meta = findPlatformMeta(platformName) || { bg: '#475569', abbr: 'W', id: 'web' };
+        if (meta.id === 'discord') {
+          return '<span class="mini-logo" style="background:' + meta.bg + '" aria-hidden="true">' +
+            '<svg viewBox="0 0 24 24" fill="#FFFFFF"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></span>';
+        }
+        return '<span class="mini-logo" style="background:' + meta.bg + '" aria-hidden="true">' + escapeHtml(meta.abbr) + '</span>';
+      }
+
+      function sortLinks(links) {
+        return (Array.isArray(links) ? links : []).map(function (l, idx) {
+          return { link: l, idx: idx, prio: Number(l.priority) > 0 ? Number(l.priority) : 9999 + idx };
+        }).sort(function (a, b) {
+          return a.prio !== b.prio ? a.prio - b.prio : a.idx - b.idx;
+        }).map(function (x) { return x.link; });
+      }
+
+      function getLikeCount(p) {
+        if (typeof state.likeCounts[p.id] === 'number') return state.likeCounts[p.id];
+        return Number(p.likes) || 0;
+      }
+
+      function getHashProfileId() {
+        const h = window.location.hash || '';
+        const m = h.match(/^#profile=([^&]+)/);
+        return m ? decodeURIComponent(m[1]) : null;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+
+      function copyText(txt, toastMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { showToast(toastMsg); }).catch(function () { showToast(toastMsg); });
+        } else {
+          showToast(toastMsg);
+        }
+      }
+
+      function applyI18n() {
+        document.documentElement.lang = state.lang;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder'))); });
+      }
+
+      function renderLangSwitchers() {
+        const html = SUPPORTED_LANGS.map(function (code) {
+          return '<button type="button" class="lang-btn ' + (state.lang === code ? 'active' : '') + '" data-lang="' + code + '">' + code.toUpperCase() + '</button>';
+        }).join('');
+        document.getElementById('desktopLangSwitcher').innerHTML = html;
+        document.getElementById('mobileLangSwitcher').innerHTML = html;
+      }
+
+      function renderChips() {
+        const pHtml = '<button type="button" class="chip ' + (state.platform === 'all' ? 'active' : '') + '" data-platform="all">' + escapeHtml(t('all')) + '</button>' +
+          GENERAL_PLATFORMS.map(function (p) {
+            return '<button type="button" class="chip ' + (state.platform === p.id ? 'active' : '') + '" data-platform="' + p.id + '">' + miniLogoHtml(p.id) + escapeHtml(p.name) + '</button>';
+          }).join('');
+        document.getElementById('platformChips').innerHTML = pHtml;
+
+        const ptHtml = POST_TYPES.map(function (pt) {
+          const lbl = pt === 'all' ? t('all') : t('type_' + pt);
+          return '<button type="button" class="chip ' + (state.postType === pt ? 'active' : '') + '" data-posttype="' + pt + '">' + escapeHtml(lbl) + '</button>';
+        }).join('');
+        document.getElementById('postTypeChips').innerHTML = ptHtml;
+      }
+
+      function getFilteredProfiles() {
+        let list = state.profiles.slice();
+        if (state.activeProfileId) {
+          return list.filter(function (p) { return p.id === state.activeProfileId; });
+        }
+        if (state.tab === 'saved') {
+          list = list.filter(function (p) { return state.saved.includes(p.id); });
+        }
+        const q = state.search.trim().toLowerCase();
+        if (q) {
+          list = list.filter(function (p) {
+            const post = p.pinnedPost || p.post || {};
+            const pfText = (p.links || []).map(function (l) { return (l.platform || '') + ' ' + (l.label || '') + ' ' + (l.url || ''); }).join(' ');
+            const hay = [p.name, p.handle, p.bio, post.caption || '', pfText].join(' ').toLowerCase();
+            return hay.includes(q);
+          });
+        }
+        if (state.platform !== 'all') {
+          list = list.filter(function (p) {
+            return (p.links || []).some(function (l) {
+              const m = findPlatformMeta(l.platform) || detectPlatformFromInput(l.url);
+              return m && m.id === state.platform;
+            });
+          });
+        }
+        if (state.postType !== 'all') {
+          list = list.filter(function (p) {
+            const post = p.pinnedPost || p.post || { type: 'text' };
+            return (post.type || 'text') === state.postType;
+          });
+        }
+        if (state.sort === 'liked') {
+          list.sort(function (a, b) { return getLikeCount(b) - getLikeCount(a); });
+        } else if (state.sort === 'newest') {
+          list.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+        }
+        return list;
+      }
+
+      function renderCard(p) {
+        const isSingle = state.activeProfileId === p.id;
+        const isLiked = state.liked.includes(p.id);
+        const isSaved = state.saved.includes(p.id);
+        const likeCount = getLikeCount(p);
+        const post = p.pinnedPost || p.post || { type: 'text', caption: '', image: '' };
+        const postType = post.type || 'text';
+        const avatarSafe = safeExternalUrl(p.avatar);
+        const coverSafe = safeExternalUrl(p.cover);
+        const links = sortLinks(p.links);
+
+        const badgeHtml = p.isPublicDirectory
+          ? '<span class="pub-badge">' + escapeHtml(t('public_dir')) + '</span>'
+          : (p.verified ? '<span class="verified-badge" title="Verified">✓</span>' : '');
+
+        const linksHtml = links.map(function (l) {
+          const safeUrl = safeExternalUrl(l.url);
+          if (!safeUrl) return '';
+          const meta = findPlatformMeta(l.platform) || detectPlatformFromInput(safeUrl);
+          const pfName = l.platform || (meta ? meta.name : 'Web');
+          const lbl = l.label || safeUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+          return '<div class="link-item">' +
+            '<a class="link-anchor" href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              miniLogoHtml(pfName) +
+              '<span class="link-text">' +
+                '<span class="link-platform">' + escapeHtml(pfName) + '</span>' +
+                '<span class="link-label">' + escapeHtml(lbl) + '</span>' +
+              '</span>' +
+            '</a>' +
+            '<button type="button" class="copy-btn" data-copy="' + escapeHtml(safeUrl) + '">' + escapeHtml(t('copy')) + '</button>' +
+          '</div>';
+        }).join('');
+
+        return '<article class="profile-card" data-id="' + escapeHtml(p.id) + '">' +
+          '<div class="cover-wrap">' + (coverSafe ? '<img src="' + escapeHtml(coverSafe) + '" alt="" loading="lazy" onerror="this.remove()" />' : '') + '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-top-row">' +
+              '<div class="avatar-wrap">' +
+                '<span class="avatar-init">' + escapeHtml(initialsOf(p.name)) + '</span>' +
+                (avatarSafe ? '<img src="' + escapeHtml(avatarSafe) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.remove()" />' : '') +
+              '</div>' +
+              '<button type="button" class="btn-outline" data-profile-toggle="' + escapeHtml(p.id) + '">' +
+                escapeHtml(isSingle ? t('back_to_feed') : t('profile')) +
+              '</button>' +
+            '</div>' +
+            '<div class="name-row">' +
+              '<h3 class="profile-name">' + escapeHtml(p.name) + '</h3>' + badgeHtml +
+            '</div>' +
+            '<div class="profile-handle">@' + escapeHtml(String(p.handle || '').replace(/^@/, '')) + '</div>' +
+            (p.bio ? '<p class="bio">' + escapeHtml(p.bio) + '</p>' : '') +
+            '<div class="pinned-post">' +
+              '<div class="pinned-label">' + escapeHtml(t('pinned_post')) + '</div>' +
+              ((postType === 'image' || postType === 'image_text') && safeExternalUrl(post.image) ? '<img class="pinned-img" src="' + escapeHtml(safeExternalUrl(post.image)) + '" alt="" loading="lazy" onerror="this.remove()" />' : '') +
+              (post.caption ? '<p class="pinned-caption">' + escapeHtml(post.caption) + '</p>' : '') +
+            '</div>' +
+            '<div class="social-bar">' +
+              '<button type="button" class="action-btn ' + (isLiked ? 'liked' : '') + '" data-like="' + escapeHtml(p.id) + '">♥ ' + likeCount + '</button>' +
+              '<button type="button" class="action-btn ' + (isSaved ? 'saved' : '') + '" data-save="' + escapeHtml(p.id) + '">' + escapeHtml(isSaved ? t('saved') : t('save')) + '</button>' +
+              '<button type="button" class="action-btn share-btn" data-share="' + escapeHtml(p.id) + '">' + escapeHtml(t('share')) + '</button>' +
+            '</div>' +
+            '<div class="links-box">' +
+              '<div class="links-header">' +
+                '<span class="links-title">' + escapeHtml(t('where_to_find')) + '</span>' +
+                '<button type="button" class="edit-links-btn" data-edit-links="' + escapeHtml(p.id) + '">' + escapeHtml(t('edit_links')) + '</button>' +
+              '</div>' +
+              '<div class="links-grid">' + linksHtml + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function renderStats() {
+        const totalLikes = state.profiles.reduce(function (sum, p) { return sum + getLikeCount(p); }, 0);
+        const pubCount = state.profiles.filter(function (p) { return p.isPublicDirectory; }).length;
+        document.getElementById('statCreators').textContent = state.profiles.length;
+        document.getElementById('statLikes').textContent = totalLikes.toLocaleString();
+        document.getElementById('statSaved').textContent = state.saved.length;
+        document.getElementById('statPublic').textContent = pubCount;
+        document.getElementById('navFeedCount').textContent = state.profiles.length;
+        document.getElementById('navSavedCount').textContent = state.saved.length;
+      }
+
+      function render() {
+        applyI18n();
+        renderLangSwitchers();
+        renderChips();
+        renderStats();
+
+        const feedActive = state.tab === 'feed';
+        document.getElementById('navFeedBtn').classList.toggle('active', feedActive);
+        document.getElementById('navSavedBtn').classList.toggle('active', !feedActive);
+        document.getElementById('mNavFeed').classList.toggle('active', feedActive);
+        document.getElementById('mNavSaved').classList.toggle('active', !feedActive);
+        document.getElementById('sortSelect').value = state.sort;
+
+        const list = getFilteredProfiles();
+        const container = document.getElementById('feedContainer');
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-state">' + escapeHtml(t('empty_results')) + '</div>';
+        } else {
+          container.innerHTML = list.map(renderCard).join('');
+        }
+      }
+
+      /* Smart URL-first Link Builder Row */
+      function addLinkRow(containerEl, data, indexNum) {
+        const card = document.createElement('div');
+        card.className = 'link-builder-card';
+        const prioVal = data && data.priority ? data.priority : indexNum;
+        const urlVal = data && data.url ? data.url : '';
+        const pfVal = data && data.platform ? data.platform : '';
+
+        card.innerHTML =
+          '<div class="link-builder-top"><span>' + escapeHtml(t('next_link')) + ' #' + indexNum + '</span><span class="detected-slot"></span></div>' +
+          '<div class="link-builder-row">' +
+            '<input type="number" min="1" class="prio-input" value="' + escapeHtml(prioVal) + '" aria-label="Priority" />' +
+            '<input type="text" class="url-or-name-input" value="' + escapeHtml(urlVal) + '" placeholder="' + escapeHtml(t('url_or_platform')) + '" autocomplete="off" />' +
+            '<button type="button" class="remove-link-btn" title="Remove">×</button>' +
+          '</div>' +
+          '<input type="hidden" class="platform-hidden" value="' + escapeHtml(pfVal) + '" />' +
+          '<div class="suggestions-box" style="display:none;"></div>';
+
+        const input = card.querySelector('.url-or-name-input');
+        const hiddenPf = card.querySelector('.platform-hidden');
+        const badgeSlot = card.querySelector('.detected-slot');
+        const suggBox = card.querySelector('.suggestions-box');
+
+        function updateDetection() {
+          const val = input.value.trim();
+          const meta = detectPlatformFromInput(val);
+          if (meta) {
+            hiddenPf.value = meta.name;
+            badgeSlot.innerHTML = '<span class="detected-badge">' + miniLogoHtml(meta.id) + escapeHtml(meta.name) + '</span>';
+          } else {
+            hiddenPf.value = '';
+            badgeSlot.innerHTML = '';
+          }
+        }
+
+        function showSuggestions() {
+          const q = input.value.trim().toLowerCase();
+          if (!q || q.startsWith('http://') || q.startsWith('https://')) {
+            suggBox.style.display = 'none';
+            return;
+          }
+          const matches = ALL_CATALOG.filter(function (p) {
+            return p.domains.length && (p.name.toLowerCase().includes(q) || p.id.includes(q) || p.domains.some(function (d) { return d.includes(q); }));
+          }).slice(0, 6);
+          if (!matches.length) {
+            suggBox.style.display = 'none';
+            return;
+          }
+          suggBox.innerHTML = matches.map(function (m) {
+            return '<div class="suggestion-item" data-pick-domain="' + escapeHtml(m.domains[0]) + '" data-pick-name="' + escapeHtml(m.name) + '">' +
+              miniLogoHtml(m.id) + '<strong>' + escapeHtml(m.name) + '</strong>' +
+              '<span class="suggestion-domain">' + escapeHtml(m.domains[0]) + '</span>' +
+            '</div>';
+          }).join('');
+          suggBox.style.display = 'block';
+        }
+
+        input.addEventListener('input', function () {
+          updateDetection();
+          showSuggestions();
+        });
+        input.addEventListener('blur', function () {
+          setTimeout(function () { suggBox.style.display = 'none'; }, 160);
+        });
+        suggBox.addEventListener('mousedown', function (e) {
+          const item = e.target.closest('.suggestion-item');
+          if (!item) return;
+          e.preventDefault();
+          input.value = 'https://' + item.getAttribute('data-pick-domain') + '/';
+          hiddenPf.value = item.getAttribute('data-pick-name');
+          suggBox.style.display = 'none';
+          updateDetection();
+        });
+        card.querySelector('.remove-link-btn').addEventListener('click', function () {
+          card.remove();
+        });
+
+        updateDetection();
+        containerEl.appendChild(card);
+      }
+
+      function readLinksFromBuilder(containerEl) {
+        const rows = containerEl.querySelectorAll('.link-builder-card');
+        const out = [];
+        rows.forEach(function (row, i) {
+          const rawUrl = row.querySelector('.url-or-name-input').value.trim();
+          const safeUrl = safeExternalUrl(rawUrl);
+          if (!safeUrl) return;
+          const prio = parseInt(row.querySelector('.prio-input').value, 10) || (i + 1);
+          const detected = detectPlatformFromInput(safeUrl);
+          const pfName = row.querySelector('.platform-hidden').value.trim() || (detected ? detected.name : 'Web');
+          out.push({ platform: pfName, url: safeUrl, priority: prio });
+        });
+        return sortLinks(out);
+      }
+
+      function openModal(id) { document.getElementById(id).classList.add('open'); }
+      function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+      /* Brand Logo init */
+      document.getElementById('desktopLogoImg').src = BRAND_LOGO_URI;
+      document.getElementById('mobileLogoImg').src = BRAND_LOGO_URI;
+
+      /* Events */
+      document.getElementById('searchInput').addEventListener('input', function (e) {
+        state.search = e.target.value;
+        state.activeProfileId = null;
+        render();
+      });
+      document.getElementById('sortSelect').addEventListener('change', function (e) {
+        state.sort = e.target.value;
+        render();
+      });
+      document.getElementById('navFeedBtn').addEventListener('click', function () { state.tab = 'feed'; state.activeProfileId = null; render(); });
+      document.getElementById('navSavedBtn').addEventListener('click', function () { state.tab = 'saved'; state.activeProfileId = null; render(); });
+      document.getElementById('mNavFeed').addEventListener('click', function () { state.tab = 'feed'; state.activeProfileId = null; render(); });
+      document.getElementById('mNavSaved').addEventListener('click', function () { state.tab = 'saved'; state.activeProfileId = null; render(); });
+
+      function openCreate() {
+        const b = document.getElementById('createLinksBuilder');
+        b.innerHTML = '';
+        addLinkRow(b, { priority: 1 }, 1);
+        openModal('createModal');
+      }
+      document.getElementById('openCreateBtn').addEventListener('click', openCreate);
+      document.getElementById('mNavNew').addEventListener('click', openCreate);
+      document.getElementById('addCreateLinkBtn').addEventListener('click', function () {
+        const b = document.getElementById('createLinksBuilder');
+        addLinkRow(b, { priority: b.children.length + 1 }, b.children.length + 1);
+      });
+      document.getElementById('addEditLinkBtn').addEventListener('click', function () {
+        const b = document.getElementById('editLinksBuilder');
+        addLinkRow(b, { priority: b.children.length + 1 }, b.children.length + 1);
+      });
+
+      document.getElementById('createForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('cpName').value.trim();
+        const handle = document.getElementById('cpHandle').value.trim().replace(/^@/, '');
+        if (!name || !handle) return;
+        const newProfile = {
+          id: handle.toLowerCase().replace(/[^a-z0-9-]/g, '-') + '-' + Date.now(),
+          name: name,
+          handle: handle,
+          bio: document.getElementById('cpBio').value.trim(),
+          avatar: safeExternalUrl(document.getElementById('cpAvatar').value.trim()),
+          cover: '',
+          verified: false,
+          isPublicDirectory: false,
+          likes: 0,
+          createdAt: Date.now(),
+          pinnedPost: { type: 'text', caption: document.getElementById('cpCaption').value.trim() || 'Official links & updates.', image: '' },
+          links: readLinksFromBuilder(document.getElementById('createLinksBuilder'))
+        };
+        state.profiles.unshift(newProfile);
+        writeJson(STORAGE_KEYS.profiles, state.profiles);
+        document.getElementById('createForm').reset();
+        closeModal('createModal');
+        showToast(t('save_profile') + ' ✓');
+        render();
+      });
+
+      document.getElementById('editLinksForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const pid = document.getElementById('editProfileId').value;
+        const prof = state.profiles.find(function (p) { return p.id === pid; });
+        if (!prof) return;
+        prof.links = readLinksFromBuilder(document.getElementById('editLinksBuilder'));
+        writeJson(STORAGE_KEYS.profiles, state.profiles);
+        closeModal('editLinksModal');
+        showToast(t('save_links') + ' ✓');
+        render();
+      });
+
+      document.addEventListener('click', function (e) {
+        const closeBtn = e.target.closest('[data-close]');
+        if (closeBtn) { closeModal(closeBtn.getAttribute('data-close')); return; }
+
+        const langBtn = e.target.closest('[data-lang]');
+        if (langBtn) {
+          state.lang = langBtn.getAttribute('data-lang');
+          localStorage.setItem(STORAGE_KEYS.lang, state.lang);
+          render();
+          return;
+        }
+        const pfChip = e.target.closest('[data-platform]');
+        if (pfChip) {
+          state.platform = pfChip.getAttribute('data-platform');
+          state.activeProfileId = null;
+          render();
+          return;
+        }
+        const ptChip = e.target.closest('[data-posttype]');
+        if (ptChip) {
+          state.postType = ptChip.getAttribute('data-posttype');
+          state.activeProfileId = null;
+          render();
+          return;
+        }
+        const likeBtn = e.target.closest('[data-like]');
+        if (likeBtn) {
+          const id = likeBtn.getAttribute('data-like');
+          const prof = state.profiles.find(function (p) { return p.id === id; });
+          if (!prof) return;
+          const idx = state.liked.indexOf(id);
+          let count = getLikeCount(prof);
+          if (idx >= 0) { state.liked.splice(idx, 1); count = Math.max(0, count - 1); }
+          else { state.liked.push(id); count += 1; }
+          state.likeCounts[id] = count;
+          writeJson(STORAGE_KEYS.liked, state.liked);
+          writeJson(STORAGE_KEYS.likeCounts, state.likeCounts);
+          render();
+          return;
+        }
+        const saveBtn = e.target.closest('[data-save]');
+        if (saveBtn) {
+          const id = saveBtn.getAttribute('data-save');
+          const idx = state.saved.indexOf(id);
+          if (idx >= 0) state.saved.splice(idx, 1);
+          else state.saved.push(id);
+          writeJson(STORAGE_KEYS.saved, state.saved);
+          render();
+          return;
+        }
+        const shareBtn = e.target.closest('[data-share]');
+        if (shareBtn) {
+          const id = shareBtn.getAttribute('data-share');
+          const shareUrl = window.location.origin + window.location.pathname + '#profile=' + encodeURIComponent(id);
+          copyText(shareUrl, t('link_copied'));
+          return;
+        }
+        const copyBtn = e.target.closest('[data-copy]');
+        if (copyBtn) {
+          copyText(copyBtn.getAttribute('data-copy'), t('copied'));
+          return;
+        }
+        const profBtn = e.target.closest('[data-profile-toggle]');
+        if (profBtn) {
+          const id = profBtn.getAttribute('data-profile-toggle');
+          if (state.activeProfileId === id) {
+            state.activeProfileId = null;
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          } else {
+            state.activeProfileId = id;
+            window.location.hash = 'profile=' + encodeURIComponent(id);
+          }
+          render();
+          return;
+        }
+        const editBtn = e.target.closest('[data-edit-links]');
+        if (editBtn) {
+          const id = editBtn.getAttribute('data-edit-links');
+          const prof = state.profiles.find(function (p) { return p.id === id; });
+          if (!prof) return;
+          document.getElementById('editProfileId').value = id;
+          document.getElementById('editLinksTitle').textContent = t('reorder_links') + ' — ' + prof.name;
+          const b = document.getElementById('editLinksBuilder');
+          b.innerHTML = '';
+          const sorted = sortLinks(prof.links);
+          if (!sorted.length) addLinkRow(b, { priority: 1 }, 1);
+          else sorted.forEach(function (l, i) { addLinkRow(b, l, i + 1); });
+          openModal('editLinksModal');
+        }
+      });
+
+      window.addEventListener('hashchange', function () {
+        state.activeProfileId = getHashProfileId();
+        render();
+      });
+
+      state.activeProfileId = getHashProfileId();
+      render();
+    })();
+  </script>
 </body>
 </html>
