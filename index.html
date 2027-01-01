@@ -1091,7 +1091,12 @@
         } catch (e) {}
         return '';
       }
-
+    function safeImageUrl(url) {
+      const s = String(url || '').trim();
+      if (/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(s)) return s;
+      return safeExternalUrl(s);
+    }
+      
       function initialsOf(name) {
         return String(name || '?').trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0] || ''; }).join('').toUpperCase() || '?';
       }
@@ -1266,8 +1271,8 @@
         const likeCount = getLikeCount(p);
         const post = p.pinnedPost || p.post || { type: 'text', caption: '', image: '' };
         const postType = post.type || 'text';
-        const avatarSafe = safeExternalUrl(p.avatar);
-        const coverSafe = safeExternalUrl(p.cover);
+        const avatarSafe = safeImageUrl(p.avatar);
+        const coverSafe = safeImageUrl(p.cover);
         const links = sortLinks(p.links);
 
         const badgeHtml = p.isPublicDirectory
@@ -1311,7 +1316,7 @@
             (p.bio ? '<p class="bio">' + escapeHtml(p.bio) + '</p>' : '') +
             '<div class="pinned-post">' +
               '<div class="pinned-label">' + escapeHtml(t('pinned_post')) + '</div>' +
-              ((postType === 'image' || postType === 'image_text') && safeExternalUrl(post.image) ? '<img class="pinned-img" src="' + escapeHtml(safeExternalUrl(post.image)) + '" alt="" loading="lazy" onerror="this.remove()" />' : '') +
+              ((postType === 'image' || postType === 'image_text') && safeImageUrl(post.image) ? '<img class="pinned-img" src="' + escapeHtml(safeImageUrl(post.image)) + '" alt="" loading="lazy" onerror="this.remove()" />' : '') +
               (post.caption ? '<p class="pinned-caption">' + escapeHtml(post.caption) + '</p>' : '') +
             '</div>' +
             '<div class="social-bar">' +
